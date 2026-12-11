@@ -1,0 +1,1031 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KSCCN Figure 5: Joint Sheaf Diagnostics Separate PNT Denial, Network Partitioning, and Silent Spoofing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F8F9FA;
+    --bg-row-hover: rgba(26, 115, 232, 0.06);
+    --text-primary: #1B1C1D;
+    --text-secondary: #575B5F;
+    --line-color: #C4C7C5;
+    --grid-color: #E3E6E8;
+    --ref-line: #80868B;
+    --tooltip-bg: #1B1C1D;
+    --tooltip-text: #FFFFFF;
+    --tooltip-muted: #C4C7C5;
+    --tooltip-border: #3C4043;
+
+    --color-healthy: #1A73E8;
+    --color-resilient: #12B5CB;
+    --color-partitioned: #FA903E;
+    --color-spoofed: #D93025;
+
+    --zone-spoof-bg: rgba(217, 48, 37, 0.045);
+    --zone-part-bg: rgba(250, 144, 62, 0.055);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg-surface: #141414;
+      --bg-subtle: #1E1F20;
+      --bg-row-hover: rgba(138, 180, 248, 0.09);
+      --text-primary: #FFFFFF;
+      --text-secondary: #A2A9B0;
+      --line-color: #4A5050;
+      --grid-color: #2A2D2E;
+      --ref-line: #9AA0A6;
+      --tooltip-bg: #26282A;
+      --tooltip-text: #FFFFFF;
+      --tooltip-muted: #A2A9B0;
+      --tooltip-border: #4A5050;
+
+      --zone-spoof-bg: rgba(217, 48, 37, 0.08);
+      --zone-part-bg: rgba(250, 144, 62, 0.08);
+    }
+  }
+
+  html[data-theme="dark"] {
+    --bg-surface: #141414;
+    --bg-subtle: #1E1F20;
+    --bg-row-hover: rgba(138, 180, 248, 0.09);
+    --text-primary: #FFFFFF;
+    --text-secondary: #A2A9B0;
+    --line-color: #4A5050;
+    --grid-color: #2A2D2E;
+    --ref-line: #9AA0A6;
+    --tooltip-bg: #26282A;
+    --tooltip-text: #FFFFFF;
+    --tooltip-muted: #A2A9B0;
+    --tooltip-border: #4A5050;
+
+    --zone-spoof-bg: rgba(217, 48, 37, 0.08);
+    --zone-part-bg: rgba(250, 144, 62, 0.08);
+  }
+
+  html[data-theme="light"] {
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F8F9FA;
+    --bg-row-hover: rgba(26, 115, 232, 0.06);
+    --text-primary: #1B1C1D;
+    --text-secondary: #575B5F;
+    --line-color: #C4C7C5;
+    --grid-color: #E3E6E8;
+    --ref-line: #80868B;
+    --tooltip-bg: #1B1C1D;
+    --tooltip-text: #FFFFFF;
+    --tooltip-muted: #C4C7C5;
+    --tooltip-border: #3C4043;
+
+    --zone-spoof-bg: rgba(217, 48, 37, 0.045);
+    --zone-part-bg: rgba(250, 144, 62, 0.055);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  .card-wrapper {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 16px 16px 14px;
+    background-color: var(--bg-surface);
+  }
+
+  .visual-title {
+    margin: 0 0 12px 0;
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+  }
+
+  .visual-title b {
+    font-weight: 700;
+  }
+
+  /* Legend */
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 18px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    background-color: var(--bg-subtle);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .legend-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* Panels */
+  .panels-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .panel {
+    width: 100%;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-bottom: 4px;
+  }
+
+  .panel-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .panel-subtitle {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .panel-svg-wrap {
+    width: 100%;
+    position: relative;
+  }
+
+  svg.diagnostic-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    user-select: none;
+  }
+
+  .row-hit {
+    fill: transparent;
+    cursor: pointer;
+  }
+
+  .row-bg {
+    fill: transparent;
+  }
+
+  .row-group.is-hovered .row-bg {
+    fill: var(--bg-row-hover);
+  }
+
+  .row-group:focus {
+    outline: none;
+  }
+
+  .row-group:focus-visible .row-bg {
+    fill: var(--bg-row-hover);
+    stroke: var(--color-healthy);
+    stroke-width: 1;
+  }
+
+  .axis-label {
+    font-size: 11px;
+    fill: var(--text-secondary);
+  }
+
+  .tick-label {
+    font-size: 11px;
+    fill: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scenario-label {
+    font-size: 12px;
+    fill: var(--text-primary);
+    font-weight: 400;
+  }
+
+  .row-group.is-hovered .scenario-label {
+    font-weight: 600;
+  }
+
+  .val-label {
+    font-family: 'JetBrains Mono', 'Google Sans', monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    fill: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .val-note {
+    font-size: 10.5px;
+    fill: var(--text-secondary);
+    font-style: italic;
+  }
+
+  .panel-footnote {
+    margin: 2px 0 0 0;
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  .panel-divider {
+    height: 1px;
+    background-color: var(--grid-color);
+    width: 100%;
+    margin: 2px 0;
+  }
+
+  /* Caption & Sources */
+  .caption {
+    margin: 16px 0 10px 0;
+    font-size: 12.5px;
+    line-height: 1.52;
+    color: var(--text-secondary);
+  }
+
+  .caption b {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .sources {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 1px solid var(--grid-color);
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+
+  .sources strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .sources a {
+    color: var(--color-healthy);
+    text-decoration: none;
+  }
+
+  .sources a:hover {
+    text-decoration: underline;
+  }
+
+  /* Tooltip */
+  .tooltip {
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    background-color: var(--tooltip-bg);
+    color: var(--tooltip-text);
+    border: 1px solid var(--tooltip-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    width: 280px;
+    max-width: calc(100vw - 24px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+    font-size: 12px;
+    line-height: 1.42;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .tooltip.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .tt-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+
+  .tt-title {
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--tooltip-text);
+  }
+
+  .tt-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 999px;
+    color: #FFFFFF;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .tt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 6px 0;
+    margin-bottom: 7px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .tt-metric-label {
+    font-size: 10px;
+    color: var(--tooltip-muted);
+    display: block;
+  }
+
+  .tt-metric-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--tooltip-text);
+  }
+
+  .tt-desc {
+    font-size: 11.5px;
+    color: var(--tooltip-muted);
+    margin: 0;
+  }
+
+  @media (max-width: 520px) {
+    .card-wrapper {
+      padding: 12px 10px 12px;
+    }
+    .visual-title {
+      font-size: 16.5px;
+    }
+    .legend-bar {
+      justify-content: flex-start;
+      gap: 6px 12px;
+      font-size: 11px;
+    }
+  }
+</style>
+<style>.ksc-bar{font-family:Inter,"Google Sans",Arial,sans-serif;max-width:900px;margin:0 auto;padding:10px 4px 6px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #D59C37}
+.ksc-bar b{color:#173452;letter-spacing:.12em;font-size:13px}.ksc-bar span{color:#007E87;font-size:12px;font-style:italic}
+.ksc-foot{font-family:Inter,"Google Sans",Arial,sans-serif;max-width:900px;margin:6px auto 14px;padding-top:6px;border-top:1px solid #C5D8E2;color:#546879;font-size:11px}
+.ksc-foot a{color:#007E87}</style></head>
+<body style="overflow: hidden;"><div class="ksc-bar"><b>KSCCN · FIGURE 5</b><span>Topology of Emergent Cybersecurity Domains</span></div>
+<div class="card-wrapper">
+  <h1 class="visual-title">Joint Sheaf Diagnostics Separate <b>PNT Denial</b>, Network Partitioning, and Silent Spoofing</h1>
+
+  <div class="legend-bar" aria-label="Status Legend">
+    <span class="legend-item">
+      <span class="legend-swatch" style="background: var(--color-healthy);"></span>
+      Healthy (Full Cover)
+    </span>
+    <span class="legend-item">
+      <span class="legend-swatch" style="background: var(--color-resilient);"></span>
+      Resilient (PNT-Denied, Connected)
+    </span>
+    <span class="legend-item">
+      <span class="legend-swatch" style="background: var(--color-partitioned);"></span>
+      Partitioned (Disconnected)
+    </span>
+    <span class="legend-item">
+      <span class="legend-swatch" style="background: var(--color-spoofed);"></span>
+      Spoofed (Cycle Holonomy)
+    </span>
+  </div>
+
+  <div class="panels-stack">
+    <!-- Panel 1 -->
+    <section class="panel" aria-label="Panel 1: Spectral Gap">
+      <div class="panel-header">
+        <h2 class="panel-title">Panel 1 · First Non-Zero Laplacian Spectral Gap (λ<sub>gap</sub>)</h2>
+        <p class="panel-subtitle">4D Spacetime Stalk (<i>d</i> = 4: <i>x, y, z, t</i>) · Higher = stronger algebraic coherence</p>
+      </div>
+      <div class="panel-svg-wrap" id="panel1-container"><svg class="diagnostic-svg" viewBox="0 0 768 230" width="768" height="230" role="img" aria-label="Horizontal bar chart of Laplacian spectral gap across six scenarios"><line x1="244" y1="10" x2="244" y2="196" stroke="var(--line-color)" stroke-width="1.2"></line><text x="244" y="211" text-anchor="middle" class="tick-label">0</text><line x1="318.19354838709677" y1="10" x2="318.19354838709677" y2="196" stroke="var(--grid-color)" stroke-width="1"></line><text x="318.19354838709677" y="211" text-anchor="middle" class="tick-label">1</text><line x1="392.38709677419354" y1="10" x2="392.38709677419354" y2="196" stroke="var(--grid-color)" stroke-width="1"></line><text x="392.38709677419354" y="211" text-anchor="middle" class="tick-label">2</text><line x1="466.5806451612903" y1="10" x2="466.5806451612903" y2="196" stroke="var(--grid-color)" stroke-width="1"></line><text x="466.5806451612903" y="211" text-anchor="middle" class="tick-label">3</text><line x1="540.7741935483871" y1="10" x2="540.7741935483871" y2="196" stroke="var(--grid-color)" stroke-width="1"></line><text x="540.7741935483871" y="211" text-anchor="middle" class="tick-label">4</text><line x1="614.9677419354839" y1="10" x2="614.9677419354839" y2="196" stroke="var(--grid-color)" stroke-width="1"></line><text x="614.9677419354839" y="211" text-anchor="middle" class="tick-label">5</text><line x1="689.1612903225806" y1="10" x2="689.1612903225806" y2="196" stroke="var(--grid-color)" stroke-width="1"></line><text x="689.1612903225806" y="211" text-anchor="middle" class="tick-label">6</text><text x="474" y="227" text-anchor="middle" class="axis-label">First Non-Zero Eigenvalue  λ<tspan dy="3" font-size="8.5">gap</tspan></text><g class="row-group" data-id="0" tabindex="0" role="button" aria-label="Full 3-Stratum Cover (GNSS+WR+QPV): lambda gap 5.6411, dim H0 4"><rect class="row-bg" x="0" y="11" width="768" height="29" rx="4"></rect><text x="232" y="29.5" text-anchor="end" class="scenario-label">Full 3-Stratum Cover (GNSS+WR+QPV)</text><rect x="244" y="16.5" width="418.5332258064516" height="18" rx="2.5" fill="var(--color-healthy)"></rect><text x="669.5332258064516" y="29.5" text-anchor="start" class="val-label" fill="var(--text-primary)">5.6411</text><rect class="row-hit" x="0" y="10" width="768" height="31"></rect></g><g class="row-group" data-id="1" tabindex="0" role="button" aria-label="GNSS Jammed (WR+QPV Active): lambda gap 2.6411, dim H0 4"><rect class="row-bg" x="0" y="42" width="768" height="29" rx="4"></rect><text x="232" y="60.5" text-anchor="end" class="scenario-label">GNSS Jammed (WR+QPV Active)</text><rect x="244" y="47.5" width="195.95258064516125" height="18" rx="2.5" fill="var(--color-resilient)"></rect><text x="446.9525806451612" y="60.5" text-anchor="start" class="val-label" fill="var(--text-primary)">2.6411</text><rect class="row-hit" x="0" y="41" width="768" height="31"></rect></g><g class="row-group" data-id="2" tabindex="0" role="button" aria-label="GNSS+QPV Denied (WR Fiber Only): lambda gap 2.0000, dim H0 4"><rect class="row-bg" x="0" y="73" width="768" height="29" rx="4"></rect><text x="232" y="91.5" text-anchor="end" class="scenario-label">GNSS+QPV Denied (WR Fiber Only)</text><rect x="244" y="78.5" width="148.38709677419354" height="18" rx="2.5" fill="var(--color-resilient)"></rect><text x="399.38709677419354" y="91.5" text-anchor="start" class="val-label" fill="var(--text-primary)">2.0000</text><rect class="row-hit" x="0" y="72" width="768" height="31"></rect></g><g class="row-group" data-id="3" tabindex="0" role="button" aria-label="Partitioned (Fiber Cuts Isolate 2 Nodes): lambda gap 4.0000, dim H0 8"><rect class="row-bg" x="0" y="104" width="768" height="29" rx="4"></rect><text x="232" y="122.5" text-anchor="end" class="scenario-label">Partitioned (Fiber Cuts Isolate 2 Nodes)</text><rect x="244" y="109.5" width="296.7741935483871" height="18" rx="2.5" fill="var(--color-partitioned)"></rect><text x="547.7741935483871" y="122.5" text-anchor="start" class="val-label" fill="var(--text-primary)">4.0000*</text><text x="601.7741935483871" y="122.5" text-anchor="start" class="val-note">sub-component only</text><rect class="row-hit" x="0" y="103" width="768" height="31"></rect></g><g class="row-group" data-id="4" tabindex="0" role="button" aria-label="GNSS Spoofed (1.0 rad on Edge 0–1): lambda gap 0.1356, dim H0 2"><rect class="row-bg" x="0" y="135" width="768" height="29" rx="4"></rect><text x="232" y="153.5" text-anchor="end" class="scenario-label">GNSS Spoofed (1.0 rad on Edge 0–1)</text><rect x="244" y="140.5" width="10.060645161290322" height="18" rx="2.5" fill="var(--color-spoofed)"></rect><text x="261.0606451612903" y="153.5" text-anchor="start" class="val-label" fill="var(--color-spoofed)">0.1356</text><rect class="row-hit" x="0" y="134" width="768" height="31"></rect></g><g class="row-group" data-id="5" tabindex="0" role="button" aria-label="GNSS Spoofed (0.2 rad on Edge 0–1): lambda gap 0.0059, dim H0 2"><rect class="row-bg" x="0" y="166" width="768" height="29" rx="4"></rect><text x="232" y="184.5" text-anchor="end" class="scenario-label">GNSS Spoofed (0.2 rad on Edge 0–1)</text><rect x="244" y="171.5" width="3" height="18" rx="2.5" fill="var(--color-spoofed)"></rect><text x="254" y="184.5" text-anchor="start" class="val-label" fill="var(--color-spoofed)">0.0059</text><rect class="row-hit" x="0" y="165" width="768" height="31"></rect></g></svg></div>
+      <p class="panel-footnote">*Partitioned λ<sub>gap</sub> = 4.0000 reflects the isolated sub-component gap only; the global complex is disconnected.</p>
+    </section>
+
+    <div class="panel-divider"></div>
+
+    <!-- Panel 2 -->
+    <section class="panel" aria-label="Panel 2: Global-Section Cohomology Dimension">
+      <div class="panel-header">
+        <h2 class="panel-title">Panel 2 · Global-Section Cohomology Dimension (dim <i>H</i><sup>0</sup> = dim ker <i>L</i>)</h2>
+        <p class="panel-subtitle">Threshold at <i>d</i> = 4 separates physical partitioning (&gt;4) from spoofing frustration (&lt;4)</p>
+      </div>
+      <div class="panel-svg-wrap" id="panel2-container"><svg class="diagnostic-svg" viewBox="0 0 768 264" width="768" height="264" role="img" aria-label="Horizontal bar chart of global-section cohomology dimension dim H0 across six scenarios with threshold at d=4"><rect x="244" y="44" width="204.44444444444446" height="186" fill="var(--zone-spoof-bg)"></rect><rect x="448.44444444444446" y="44" width="255.55555555555554" height="186" fill="var(--zone-part-bg)"></rect><line x1="244" y1="44" x2="244" y2="230" stroke="var(--line-color)" stroke-width="1.2"></line><text x="244" y="245" text-anchor="middle" class="tick-label" font-weight="400">0</text><line x1="295.1111111111111" y1="44" x2="295.1111111111111" y2="230" stroke="var(--grid-color)" stroke-width="1"></line><text x="295.1111111111111" y="245" text-anchor="middle" class="tick-label" font-weight="400">1</text><line x1="346.22222222222223" y1="44" x2="346.22222222222223" y2="230" stroke="var(--grid-color)" stroke-width="1"></line><text x="346.22222222222223" y="245" text-anchor="middle" class="tick-label" font-weight="400">2</text><line x1="397.3333333333333" y1="44" x2="397.3333333333333" y2="230" stroke="var(--grid-color)" stroke-width="1"></line><text x="397.3333333333333" y="245" text-anchor="middle" class="tick-label" font-weight="400">3</text><line x1="448.44444444444446" y1="44" x2="448.44444444444446" y2="230" stroke="var(--grid-color)" stroke-width="1"></line><text x="448.44444444444446" y="245" text-anchor="middle" class="tick-label" font-weight="700">4</text><line x1="499.55555555555554" y1="44" x2="499.55555555555554" y2="230" stroke="var(--grid-color)" stroke-width="1"></line><text x="499.55555555555554" y="245" text-anchor="middle" class="tick-label" font-weight="400">5</text><line x1="550.6666666666666" y1="44" x2="550.6666666666666" y2="230" stroke="var(--grid-color)" stroke-width="1"></line><text x="550.6666666666666" y="245" text-anchor="middle" class="tick-label" font-weight="400">6</text><line x1="601.7777777777778" y1="44" x2="601.7777777777778" y2="230" stroke="var(--grid-color)" stroke-width="1"></line><text x="601.7777777777778" y="245" text-anchor="middle" class="tick-label" font-weight="400">7</text><line x1="652.8888888888889" y1="44" x2="652.8888888888889" y2="230" stroke="var(--grid-color)" stroke-width="1"></line><text x="652.8888888888889" y="245" text-anchor="middle" class="tick-label" font-weight="400">8</text><line x1="704" y1="44" x2="704" y2="230" stroke="var(--grid-color)" stroke-width="1"></line><text x="704" y="245" text-anchor="middle" class="tick-label" font-weight="400">9</text><text x="440.44444444444446" y="36" text-anchor="end" font-size="11" font-weight="600" fill="var(--color-spoofed)">← &lt; 4: Spoofing Frustration</text><text x="456.44444444444446" y="36" text-anchor="start" font-size="11" font-weight="600" fill="var(--color-partitioned)">&gt; 4: Partition →</text><text x="448.44444444444446" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-primary)">Nominal Flat Coherence (d = 4)</text><text x="474" y="261" text-anchor="middle" class="axis-label">Global-Section Cohomology Dimension  dim H<tspan dy="-3" font-size="8.5">0</tspan><tspan dy="3"> = dim ker L</tspan></text><g class="row-group" data-id="0" tabindex="0" role="button" aria-label="Full 3-Stratum Cover (GNSS+WR+QPV): dim H0 equals 4"><rect class="row-bg" x="0" y="45" width="768" height="29" rx="4"></rect><text x="232" y="63.5" text-anchor="end" class="scenario-label">Full 3-Stratum Cover (GNSS+WR+QPV)</text><rect x="244" y="50.5" width="204.44444444444443" height="18" rx="2.5" fill="var(--color-healthy)"></rect><text x="456.44444444444446" y="63.5" text-anchor="start" class="val-label" fill="var(--text-primary)">4</text><rect class="row-hit" x="0" y="44" width="768" height="31"></rect></g><g class="row-group" data-id="1" tabindex="0" role="button" aria-label="GNSS Jammed (WR+QPV Active): dim H0 equals 4"><rect class="row-bg" x="0" y="76" width="768" height="29" rx="4"></rect><text x="232" y="94.5" text-anchor="end" class="scenario-label">GNSS Jammed (WR+QPV Active)</text><rect x="244" y="81.5" width="204.44444444444443" height="18" rx="2.5" fill="var(--color-resilient)"></rect><text x="456.44444444444446" y="94.5" text-anchor="start" class="val-label" fill="var(--text-primary)">4</text><rect class="row-hit" x="0" y="75" width="768" height="31"></rect></g><g class="row-group" data-id="2" tabindex="0" role="button" aria-label="GNSS+QPV Denied (WR Fiber Only): dim H0 equals 4"><rect class="row-bg" x="0" y="107" width="768" height="29" rx="4"></rect><text x="232" y="125.5" text-anchor="end" class="scenario-label">GNSS+QPV Denied (WR Fiber Only)</text><rect x="244" y="112.5" width="204.44444444444443" height="18" rx="2.5" fill="var(--color-resilient)"></rect><text x="456.44444444444446" y="125.5" text-anchor="start" class="val-label" fill="var(--text-primary)">4</text><rect class="row-hit" x="0" y="106" width="768" height="31"></rect></g><g class="row-group" data-id="3" tabindex="0" role="button" aria-label="Partitioned (Fiber Cuts Isolate 2 Nodes): dim H0 equals 8"><rect class="row-bg" x="0" y="138" width="768" height="29" rx="4"></rect><text x="232" y="156.5" text-anchor="end" class="scenario-label">Partitioned (Fiber Cuts Isolate 2 Nodes)</text><rect x="244" y="143.5" width="408.88888888888886" height="18" rx="2.5" fill="var(--color-partitioned)"></rect><text x="660.8888888888889" y="156.5" text-anchor="start" class="val-label" fill="var(--color-partitioned)">8</text><rect class="row-hit" x="0" y="137" width="768" height="31"></rect></g><g class="row-group" data-id="4" tabindex="0" role="button" aria-label="GNSS Spoofed (1.0 rad on Edge 0–1): dim H0 equals 2"><rect class="row-bg" x="0" y="169" width="768" height="29" rx="4"></rect><text x="232" y="187.5" text-anchor="end" class="scenario-label">GNSS Spoofed (1.0 rad on Edge 0–1)</text><rect x="244" y="174.5" width="102.22222222222221" height="18" rx="2.5" fill="var(--color-spoofed)"></rect><text x="354.22222222222223" y="187.5" text-anchor="start" class="val-label" fill="var(--color-spoofed)">2</text><rect class="row-hit" x="0" y="168" width="768" height="31"></rect></g><g class="row-group" data-id="5" tabindex="0" role="button" aria-label="GNSS Spoofed (0.2 rad on Edge 0–1): dim H0 equals 2"><rect class="row-bg" x="0" y="200" width="768" height="29" rx="4"></rect><text x="232" y="218.5" text-anchor="end" class="scenario-label">GNSS Spoofed (0.2 rad on Edge 0–1)</text><rect x="244" y="205.5" width="102.22222222222221" height="18" rx="2.5" fill="var(--color-spoofed)"></rect><text x="354.22222222222223" y="218.5" text-anchor="start" class="val-label" fill="var(--color-spoofed)">2</text><rect class="row-hit" x="0" y="199" width="768" height="31"></rect></g><line x1="448.44444444444446" y1="24" x2="448.44444444444446" y2="230" stroke="var(--ref-line)" stroke-width="2" stroke-dasharray="5,4" pointer-events="none"></line></svg></div>
+    </section>
+  </div>
+
+  <p class="caption">
+    Exact eigen-analysis of the 4-dimensional spacetime sheaf Laplacian (<i>L</i> = δ<sup>⊤</sup>δ) across a 6-node, 3-stratum metropolitan complex (GNSS, White Rabbit fiber, QPV). <b>Top:</b> Under progressive PNT denial (GNSS jamming or GNSS+QPV denial), the spectral gap λ<sub>gap</sub> remains robustly bounded away from zero (2.641 and 2.000) because multi-path fiber connectivity holds; conversely, localized GNSS spoofing (0.2–1.0 rad frame discrepancy on a single link) collapses λ<sub>gap</sub> to 0.006–0.136. <b>Bottom:</b> Global-section cohomology dim <i>H</i><sup>0</sup> equals 4 under healthy and PNT-denied-but-connected states, doubles to 8 when physical fiber cuts partition the complex, and drops to 2 when spoofing injects non-trivial cycle holonomy—turning sheaf cohomology into an intrinsic topological spoofing detector.
+  </p>
+
+  <p class="sources">
+    <strong>Data sources:</strong>
+    Exact 4D spacetime cellular sheaf Laplacian eigen-decomposition (6-node, 3-stratum metropolitan PNT complex); theoretical framework from
+    <a href="https://arxiv.org/abs/1808.01513" target="_blank" rel="noopener noreferrer">Hansen &amp; Ghrist (arXiv:1808.01513)</a> and
+    <a href="https://www.researchgate.net/publication/301841701_Sheaves_are_the_canonical_datastructure_for_sensor_integration" target="_blank" rel="noopener noreferrer">Michael Robinson (ResearchGate)</a>.
+  </p>
+</div>
+
+<div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
+
+<script>
+(function() {
+  // Theme message listener for host frame integration
+  window.addEventListener('message', function(event) {
+    if (event.data && (event.data.theme === 'light' || event.data.theme === 'dark')) {
+      document.documentElement.setAttribute('data-theme', event.data.theme);
+    }
+  });
+
+  // Exact grounded data from 4D-stalk (d=4) eigen-analysis
+  const DATA = [
+    {
+      id: 0,
+      scenario: 'Full 3-Stratum Cover (GNSS+WR+QPV)',
+      shortLabel: 'Full 3-Stratum Cover (GNSS+WR+QPV)',
+      lam_gap: 5.6411,
+      dim_H0: 4,
+      lam_max: 26.6051,
+      status: 'Healthy',
+      colorVar: 'var(--color-healthy)',
+      hexColor: '#1A73E8',
+      interpretation: 'Nominal flat global coherence across all 3 PNT strata (GNSS, White Rabbit fiber, QPV). All 4 spacetime stalk dimensions agree globally across the 6-node complex.'
+    },
+    {
+      id: 1,
+      scenario: 'GNSS Jammed (WR+QPV Active)',
+      shortLabel: 'GNSS Jammed (WR+QPV Active)',
+      lam_gap: 2.6411,
+      dim_H0: 4,
+      lam_max: 21.2574,
+      status: 'Resilient',
+      colorVar: 'var(--color-resilient)',
+      hexColor: '#12B5CB',
+      interpretation: 'GNSS stratum denied, yet White Rabbit fiber and QPV maintain a connected, flat 4D global section (dim H⁰ = 4) with a robust spectral gap (2.6411).'
+    },
+    {
+      id: 2,
+      scenario: 'GNSS+QPV Denied (WR Fiber Only)',
+      shortLabel: 'GNSS+QPV Denied (WR Fiber Only)',
+      lam_gap: 2.0000,
+      dim_H0: 4,
+      lam_max: 10.0000,
+      status: 'Resilient',
+      colorVar: 'var(--color-resilient)',
+      hexColor: '#12B5CB',
+      interpretation: 'Both GNSS and QPV denied; multi-path White Rabbit fiber ring+chord preserves full 4D spacetime coherence (dim H⁰ = 4) and bounded λ_gap (2.0000).'
+    },
+    {
+      id: 3,
+      scenario: 'Partitioned (Fiber Cuts Isolate 2 Nodes)',
+      shortLabel: 'Partitioned (Fiber Cuts Isolate 2 Nodes)',
+      lam_gap: 4.0000,
+      dim_H0: 8,
+      lam_max: 8.0000,
+      status: 'Partitioned',
+      colorVar: 'var(--color-partitioned)',
+      hexColor: '#FA903E',
+      isPartitioned: true,
+      interpretation: 'Physical fiber cuts on edges (3,4) and (5,0) split the complex into 2 disconnected components, doubling global sections to dim H⁰ = 8 (2 × 4). λ_gap = 4.0000* is the sub-component gap only.'
+    },
+    {
+      id: 4,
+      scenario: 'GNSS Spoofed (1.0 rad on Edge 0–1)',
+      shortLabel: 'GNSS Spoofed (1.0 rad on Edge 0–1)',
+      lam_gap: 0.1356,
+      dim_H0: 2,
+      lam_max: 26.6051,
+      status: 'Spoofed',
+      colorVar: 'var(--color-spoofed)',
+      hexColor: '#D93025',
+      interpretation: '1.0 rad adversarial frame rotation on GNSS edge (0,1) injects non-trivial cycle holonomy: λ_gap collapses by 97.6% (to 0.1356) and dim H⁰ drops below 4 to 2.'
+    },
+    {
+      id: 5,
+      scenario: 'GNSS Spoofed (0.2 rad on Edge 0–1)',
+      shortLabel: 'GNSS Spoofed (0.2 rad on Edge 0–1)',
+      lam_gap: 0.0059,
+      dim_H0: 2,
+      lam_max: 26.6051,
+      status: 'Spoofed',
+      colorVar: 'var(--color-spoofed)',
+      hexColor: '#D93025',
+      interpretation: 'Subtle 0.2 rad spoofing discrepancy on GNSS edge (0,1) collapses λ_gap by 99.9% (to 0.0059) while breaking 2 of 4 global section dimensions (dim H⁰ = 2 < 4).'
+    }
+  ];
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const panel1El = document.getElementById('panel1-container');
+  const panel2El = document.getElementById('panel2-container');
+  const tooltipEl = document.getElementById('tooltip');
+
+  function el(tag, attrs, text) {
+    const node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        node.setAttribute(k, v);
+      }
+    }
+    if (text !== undefined) {
+      node.textContent = text;
+    }
+    return node;
+  }
+
+  let activeRowId = null;
+
+  function setHoveredRow(id) {
+    activeRowId = id;
+    document.querySelectorAll('.row-group').forEach(g => {
+      const gId = Number(g.getAttribute('data-id'));
+      if (id !== null && gId === id) {
+        g.classList.add('is-hovered');
+      } else {
+        g.classList.remove('is-hovered');
+      }
+    });
+  }
+
+  function showTooltip(d, clientX, clientY) {
+    const lamGapStr = d.isPartitioned ? `${d.lam_gap.toFixed(4)}*` : d.lam_gap.toFixed(4);
+    tooltipEl.innerHTML = `
+      <div class="tt-header">
+        <span class="tt-title">${d.scenario}</span>
+        <span class="tt-badge" style="background:${d.hexColor};">${d.status}</span>
+      </div>
+      <div class="tt-grid">
+        <div>
+          <span class="tt-metric-label">&lambda;<sub>gap</sub></span>
+          <span class="tt-metric-val">${lamGapStr}</span>
+        </div>
+        <div>
+          <span class="tt-metric-label">dim <i>H</i><sup>0</sup></span>
+          <span class="tt-metric-val">${d.dim_H0} <span style="font-size:10px;opacity:0.7;">(d=4)</span></span>
+        </div>
+        <div>
+          <span class="tt-metric-label">&lambda;<sub>max</sub></span>
+          <span class="tt-metric-val">${d.lam_max.toFixed(4)}</span>
+        </div>
+      </div>
+      <p class="tt-desc">${d.interpretation}</p>
+    `;
+    tooltipEl.classList.add('visible');
+    tooltipEl.setAttribute('aria-hidden', 'false');
+    positionTooltip(clientX, clientY);
+  }
+
+  function positionTooltip(clientX, clientY) {
+    const pad = 14;
+    const rect = tooltipEl.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    let left = clientX + pad;
+    let top = clientY - rect.height / 2;
+
+    if (left + rect.width > vw - 10) {
+      left = clientX - rect.width - pad;
+    }
+    if (left < 10) {
+      left = Math.max(10, (vw - rect.width) / 2);
+    }
+    if (top < 10) {
+      top = 10;
+    } else if (top + rect.height > vh - 10) {
+      top = vh - rect.height - 10;
+    }
+
+    tooltipEl.style.left = `${left}px`;
+    tooltipEl.style.top = `${top}px`;
+  }
+
+  function hideTooltip() {
+    tooltipEl.classList.remove('visible');
+    tooltipEl.setAttribute('aria-hidden', 'true');
+  }
+
+  function attachRowEvents(group, d) {
+    group.addEventListener('mouseenter', (e) => {
+      setHoveredRow(d.id);
+      showTooltip(d, e.clientX, e.clientY);
+    });
+    group.addEventListener('mousemove', (e) => {
+      positionTooltip(e.clientX, e.clientY);
+    });
+    group.addEventListener('mouseleave', () => {
+      setHoveredRow(null);
+      hideTooltip();
+    });
+    group.addEventListener('focus', () => {
+      setHoveredRow(d.id);
+      const r = group.getBoundingClientRect();
+      showTooltip(d, r.left + r.width * 0.6, r.top + r.height / 2);
+    });
+    group.addEventListener('blur', () => {
+      setHoveredRow(null);
+      hideTooltip();
+    });
+  }
+
+  function renderCharts() {
+    const containerWidth = Math.max(300, Math.floor(panel1El.clientWidth || 768));
+    const isCompact = containerWidth < 540;
+
+    renderPanel1(containerWidth, isCompact);
+    renderPanel2(containerWidth, isCompact);
+  }
+
+  function renderPanel1(width, isCompact) {
+    panel1El.innerHTML = '';
+
+    const marginLeft = isCompact ? 6 : 244;
+    const marginRight = isCompact ? 56 : 64;
+    const marginTop = 10;
+    const marginBottom = 34;
+    const rowHeight = isCompact ? 42 : 31;
+    const barHeight = isCompact ? 15 : 18;
+    const plotW = Math.max(120, width - marginLeft - marginRight);
+    const plotH = DATA.length * rowHeight;
+    const totalH = marginTop + plotH + marginBottom;
+
+    const maxVal = 6.2;
+    const xScale = v => marginLeft + (v / maxVal) * plotW;
+
+    const svg = el('svg', {
+      class: 'diagnostic-svg',
+      viewBox: `0 0 ${width} ${totalH}`,
+      width: width,
+      height: totalH,
+      role: 'img',
+      'aria-label': 'Horizontal bar chart of Laplacian spectral gap across six scenarios'
+    });
+
+    // Vertical gridlines & ticks
+    const ticks = [0, 1, 2, 3, 4, 5, 6];
+    ticks.forEach(t => {
+      const x = xScale(t);
+      svg.appendChild(el('line', {
+        x1: x, y1: marginTop,
+        x2: x, y2: marginTop + plotH,
+        stroke: t === 0 ? 'var(--line-color)' : 'var(--grid-color)',
+        'stroke-width': t === 0 ? 1.2 : 1
+      }));
+      svg.appendChild(el('text', {
+        x: x, y: marginTop + plotH + 15,
+        'text-anchor': 'middle',
+        class: 'tick-label'
+      }, String(t)));
+    });
+
+    // X-axis title
+    svg.appendChild(el('text', {
+      x: marginLeft + plotW / 2,
+      y: totalH - 3,
+      'text-anchor': 'middle',
+      class: 'axis-label'
+    }, 'First Non-Zero Eigenvalue  \u03BB\u2092\u2090\u209A  (0 to 6.2)'.replace('\u03BB\u2092\u2090\u209A', 'λ_gap')));
+    // Fix clean mathematical subscript in SVG axis title
+    svg.lastChild.textContent = '';
+    svg.lastChild.appendChild(document.createTextNode('First Non-Zero Eigenvalue  λ'));
+    const tspanSub = el('tspan', { dy: '3', 'font-size': '8.5' }, 'gap');
+    svg.lastChild.appendChild(tspanSub);
+
+    // Rows
+    DATA.forEach((d, idx) => {
+      const rowY = marginTop + idx * rowHeight;
+      const g = el('g', {
+        class: 'row-group',
+        'data-id': d.id,
+        tabindex: '0',
+        role: 'button',
+        'aria-label': `${d.scenario}: lambda gap ${d.lam_gap.toFixed(4)}, dim H0 ${d.dim_H0}`
+      });
+
+      // Hover background
+      g.appendChild(el('rect', {
+        class: 'row-bg',
+        x: 0,
+        y: rowY + 1,
+        width: width,
+        height: rowHeight - 2,
+        rx: 4
+      }));
+
+      // Scenario label
+      if (isCompact) {
+        g.appendChild(el('text', {
+          x: marginLeft,
+          y: rowY + 13,
+          'text-anchor': 'start',
+          class: 'scenario-label'
+        }, d.scenario));
+      } else {
+        g.appendChild(el('text', {
+          x: marginLeft - 12,
+          y: rowY + rowHeight / 2 + 4,
+          'text-anchor': 'end',
+          class: 'scenario-label'
+        }, d.scenario));
+      }
+
+      // Bar
+      const rawW = (d.lam_gap / maxVal) * plotW;
+      const barW = Math.max(rawW, 3); // ensure 0.0059 is visibly marked in red
+      const barY = isCompact ? (rowY + 19) : (rowY + (rowHeight - barHeight) / 2);
+
+      g.appendChild(el('rect', {
+        x: marginLeft,
+        y: barY,
+        width: barW,
+        height: barHeight,
+        rx: 2.5,
+        fill: d.colorVar
+      }));
+
+      // Value label
+      const valStr = d.isPartitioned ? `${d.lam_gap.toFixed(4)}*` : d.lam_gap.toFixed(4);
+      const valX = marginLeft + barW + 7;
+      const valY = barY + barHeight / 2 + 4;
+
+      g.appendChild(el('text', {
+        x: valX,
+        y: valY,
+        'text-anchor': 'start',
+        class: 'val-label',
+        fill: d.status === 'Spoofed' ? 'var(--color-spoofed)' : 'var(--text-primary)'
+      }, valStr));
+
+      // Inline annotation on Partitioned bar if enough space
+      if (d.isPartitioned && !isCompact && plotW > 300) {
+        g.appendChild(el('text', {
+          x: valX + 54,
+          y: valY,
+          'text-anchor': 'start',
+          class: 'val-note'
+        }, 'sub-component only'));
+      }
+
+      // Hit area
+      g.appendChild(el('rect', {
+        class: 'row-hit',
+        x: 0,
+        y: rowY,
+        width: width,
+        height: rowHeight
+      }));
+
+      attachRowEvents(g, d);
+      svg.appendChild(g);
+    });
+
+    panel1El.appendChild(svg);
+  }
+
+  function renderPanel2(width, isCompact) {
+    panel2El.innerHTML = '';
+
+    const marginLeft = isCompact ? 6 : 244;
+    const marginRight = isCompact ? 34 : 64;
+    const marginTop = 44; // Space for threshold label & zone callouts
+    const marginBottom = 34;
+    const rowHeight = isCompact ? 42 : 31;
+    const barHeight = isCompact ? 15 : 18;
+    const plotW = Math.max(120, width - marginLeft - marginRight);
+    const plotH = DATA.length * rowHeight;
+    const totalH = marginTop + plotH + marginBottom;
+
+    const maxVal = 9;
+    const xScale = v => marginLeft + (v / maxVal) * plotW;
+    const xRef = xScale(4);
+
+    const svg = el('svg', {
+      class: 'diagnostic-svg',
+      viewBox: `0 0 ${width} ${totalH}`,
+      width: width,
+      height: totalH,
+      role: 'img',
+      'aria-label': 'Horizontal bar chart of global-section cohomology dimension dim H0 across six scenarios with threshold at d=4'
+    });
+
+    // Subtle zone shading left (<4) and right (>4)
+    svg.appendChild(el('rect', {
+      x: marginLeft,
+      y: marginTop,
+      width: xRef - marginLeft,
+      height: plotH,
+      fill: 'var(--zone-spoof-bg)'
+    }));
+    svg.appendChild(el('rect', {
+      x: xRef,
+      y: marginTop,
+      width: (marginLeft + plotW) - xRef,
+      height: plotH,
+      fill: 'var(--zone-part-bg)'
+    }));
+
+    // Vertical gridlines & ticks
+    for (let t = 0; t <= 9; t++) {
+      const x = xScale(t);
+      svg.appendChild(el('line', {
+        x1: x, y1: marginTop,
+        x2: x, y2: marginTop + plotH,
+        stroke: t === 0 ? 'var(--line-color)' : 'var(--grid-color)',
+        'stroke-width': t === 0 ? 1.2 : 1
+      }));
+      svg.appendChild(el('text', {
+        x: x, y: marginTop + plotH + 15,
+        'text-anchor': 'middle',
+        class: 'tick-label',
+        'font-weight': t === 4 ? '700' : '400'
+      }, String(t)));
+    }
+
+    // Zone callouts above plot
+    const spoofZoneMid = (marginLeft + xRef) / 2;
+    const partZoneMid = (xRef + marginLeft + plotW) / 2;
+
+    svg.appendChild(el('text', {
+      x: xRef - 8,
+      y: marginTop - 8,
+      'text-anchor': 'end',
+      'font-size': isCompact ? '10' : '11',
+      'font-weight': '600',
+      fill: 'var(--color-spoofed)'
+    }, '\u2190 < 4: Spoofing Frustration'));
+
+    svg.appendChild(el('text', {
+      x: xRef + 8,
+      y: marginTop - 8,
+      'text-anchor': 'start',
+      'font-size': isCompact ? '10' : '11',
+      'font-weight': '600',
+      fill: 'var(--color-partitioned)'
+    }, '> 4: Partition \u2192'));
+
+    // Nominal threshold top label
+    svg.appendChild(el('text', {
+      x: xRef,
+      y: marginTop - 26,
+      'text-anchor': 'middle',
+      'font-size': isCompact ? '10.5' : '11.5',
+      'font-weight': '600',
+      fill: 'var(--text-primary)'
+    }, 'Nominal Flat Coherence (d = 4)'));
+
+    // X-axis title
+    const xAxisTitle = el('text', {
+      x: marginLeft + plotW / 2,
+      y: totalH - 3,
+      'text-anchor': 'middle',
+      class: 'axis-label'
+    });
+    xAxisTitle.appendChild(document.createTextNode('Global-Section Cohomology Dimension  dim H'));
+    xAxisTitle.appendChild(el('tspan', { dy: '-3', 'font-size': '8.5' }, '0'));
+    xAxisTitle.appendChild(el('tspan', { dy: '3' }, ' = dim ker L'));
+    svg.appendChild(xAxisTitle);
+
+    // Rows
+    DATA.forEach((d, idx) => {
+      const rowY = marginTop + idx * rowHeight;
+      const g = el('g', {
+        class: 'row-group',
+        'data-id': d.id,
+        tabindex: '0',
+        role: 'button',
+        'aria-label': `${d.scenario}: dim H0 equals ${d.dim_H0}`
+      });
+
+      // Hover background
+      g.appendChild(el('rect', {
+        class: 'row-bg',
+        x: 0,
+        y: rowY + 1,
+        width: width,
+        height: rowHeight - 2,
+        rx: 4
+      }));
+
+      // Scenario label
+      if (isCompact) {
+        g.appendChild(el('text', {
+          x: marginLeft,
+          y: rowY + 13,
+          'text-anchor': 'start',
+          class: 'scenario-label'
+        }, d.scenario));
+      } else {
+        g.appendChild(el('text', {
+          x: marginLeft - 12,
+          y: rowY + rowHeight / 2 + 4,
+          'text-anchor': 'end',
+          class: 'scenario-label'
+        }, d.scenario));
+      }
+
+      // Bar
+      const barW = (d.dim_H0 / maxVal) * plotW;
+      const barY = isCompact ? (rowY + 19) : (rowY + (rowHeight - barHeight) / 2);
+
+      g.appendChild(el('rect', {
+        x: marginLeft,
+        y: barY,
+        width: barW,
+        height: barHeight,
+        rx: 2.5,
+        fill: d.colorVar
+      }));
+
+      // Integer value label
+      const valX = marginLeft + barW + 8;
+      const valY = barY + barHeight / 2 + 4;
+
+      g.appendChild(el('text', {
+        x: valX,
+        y: valY,
+        'text-anchor': 'start',
+        class: 'val-label',
+        fill: d.status === 'Spoofed'
+          ? 'var(--color-spoofed)'
+          : (d.status === 'Partitioned' ? 'var(--color-partitioned)' : 'var(--text-primary)')
+      }, String(d.dim_H0)));
+
+      // Hit area
+      g.appendChild(el('rect', {
+        class: 'row-hit',
+        x: 0,
+        y: rowY,
+        width: width,
+        height: rowHeight
+      }));
+
+      attachRowEvents(g, d);
+      svg.appendChild(g);
+    });
+
+    // Bold vertical dashed threshold line at x = 4 (drawn on top of bars for clarity)
+    svg.appendChild(el('line', {
+      x1: xRef,
+      y1: marginTop - 20,
+      x2: xRef,
+      y2: marginTop + plotH,
+      stroke: 'var(--ref-line)',
+      'stroke-width': 2,
+      'stroke-dasharray': '5,4',
+      'pointer-events': 'none'
+    }));
+
+    panel2El.appendChild(svg);
+  }
+
+  // Initial render
+  renderCharts();
+
+  // Responsive redraw on container resize
+  if (typeof ResizeObserver !== 'undefined') {
+    let lastW = panel1El.clientWidth;
+    const ro = new ResizeObserver(() => {
+      const w = panel1El.clientWidth;
+      if (Math.abs(w - lastW) > 2) {
+        lastW = w;
+        renderCharts();
+      }
+    });
+    ro.observe(panel1El);
+  } else {
+    window.addEventListener('resize', renderCharts);
+  }
+})();
+</script>
+
+<div class="ksc-foot">Source graphic retained from the paper and augmented (KSCCN frame, numbering, standalone styling). Paper: Mamun, S.M. (2026) <i>The Topology of Emergent Cybersecurity Domains</i>. KSCCN. Interactive figures and data: <a href="https://github.com/drmuntasir/ksccn-cyber-domain-topology">github.com/drmuntasir/ksccn-cyber-domain-topology</a> · CC BY 4.0</div></body></html>

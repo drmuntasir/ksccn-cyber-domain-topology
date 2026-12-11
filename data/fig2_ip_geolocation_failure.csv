@@ -1,0 +1,10 @@
+segment,metric,low,high,unit,source
+Africa (4 providers),share of lookups >100 km off,66,72,%,Nabi et al. 2026 (industry summary)
+Asia (4 providers),share of lookups >100 km off,53,61,%,Nabi et al. 2026 (industry summary)
+Europe (4 providers),share of lookups >100 km off,9,20,%,Nabi et al. 2026 (industry summary)
+Global mobile prefixes,share spanning >100 km,70,70,%,Nabi et al. 2026 (summary)
+Mobile networks (CGNAT),median error,179,207,km,"2026 industry review, GPS ground truth"
+Fixed broadband,median error,3,16,km,"2026 industry review, GPS ground truth"
+Global false declines,2026 estimate,231,231,USD billion,vendor-compiled commerce analyses
+Global false declines,2027 projection,265,265,USD billion,vendor-compiled commerce analyses
+Direct e-commerce merchant fraud,2027 projection,43.6,43.6,USD billion,Datos Insights

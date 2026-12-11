@@ -1,0 +1,1166 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KSCCN Figure 4: Sub-Nanosecond Timing and PLOB Quantum Fiber Limits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --text-primary: #1B1C1D;
+    --text-secondary: #575B5F;
+    --line-color: #C4C7C5;
+    --grid-color: #E8EAED;
+    --row-hover: rgba(26, 115, 232, 0.05);
+    --metro-band: rgba(232, 240, 254, 0.72);
+    --metro-border: rgba(26, 115, 232, 0.45);
+    --metro-text: #1967D2;
+    --tooltip-bg: rgba(255, 255, 255, 0.97);
+    --tooltip-border: #D2D5D9;
+    --tooltip-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+    --blue: #1A73E8;
+    --blue-text: #1A73E8;
+    --cyan: #12B5CB;
+    --cyan-text: #00838F;
+    --red: #D93025;
+    --red-text: #C5221F;
+    --font-sans: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141414;
+      --text-primary: #FFFFFF;
+      --text-secondary: #A2A9B0;
+      --line-color: #4A5050;
+      --grid-color: #26292C;
+      --row-hover: rgba(138, 180, 248, 0.08);
+      --metro-band: rgba(26, 115, 232, 0.16);
+      --metro-border: rgba(138, 180, 248, 0.45);
+      --metro-text: #8AB4F8;
+      --tooltip-bg: rgba(28, 30, 33, 0.97);
+      --tooltip-border: #4A5050;
+      --tooltip-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      --blue: #1A73E8;
+      --blue-text: #8AB4F8;
+      --cyan: #12B5CB;
+      --cyan-text: #4DD0E1;
+      --red: #D93025;
+      --red-text: #F28B82;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #141414;
+    --text-primary: #FFFFFF;
+    --text-secondary: #A2A9B0;
+    --line-color: #4A5050;
+    --grid-color: #26292C;
+    --row-hover: rgba(138, 180, 248, 0.08);
+    --metro-band: rgba(26, 115, 232, 0.16);
+    --metro-border: rgba(138, 180, 248, 0.45);
+    --metro-text: #8AB4F8;
+    --tooltip-bg: rgba(28, 30, 33, 0.97);
+    --tooltip-border: #4A5050;
+    --tooltip-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    --blue: #1A73E8;
+    --blue-text: #8AB4F8;
+    --cyan: #12B5CB;
+    --cyan-text: #4DD0E1;
+    --red: #D93025;
+    --red-text: #F28B82;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  .card {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 12px 14px 16px;
+    background: var(--bg);
+    position: relative;
+  }
+
+  .viz-title {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.32;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+
+  .viz-title b {
+    font-weight: 700;
+  }
+
+  .panel {
+    position: relative;
+    width: 100%;
+  }
+
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 12px;
+    margin-bottom: 2px;
+  }
+
+  .panel-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 0.01em;
+  }
+
+  .panel-tag {
+    display: inline-block;
+    font-weight: 700;
+    margin-right: 6px;
+    color: var(--text-primary);
+  }
+
+  .panel-subtitle {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    line-height: 1.35;
+  }
+
+  .panel-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    align-items: center;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .legend-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .separator {
+    height: 1px;
+    background: var(--line-color);
+    margin: 14px 0 14px;
+    opacity: 0.85;
+  }
+
+  .chart-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    user-select: none;
+  }
+
+  .axis-line {
+    stroke: var(--line-color);
+    stroke-width: 1;
+    shape-rendering: crispEdges;
+  }
+
+  .grid-line {
+    stroke: var(--grid-color);
+    stroke-width: 1;
+    shape-rendering: crispEdges;
+  }
+
+  .tick-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    fill: var(--text-secondary);
+  }
+
+  .axis-title {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 500;
+    fill: var(--text-secondary);
+  }
+
+  .bar-label {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    fill: var(--text-primary);
+  }
+
+  .bar-value {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .callout-text {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    fill: var(--blue-text);
+  }
+
+  .curve-label {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .metro-label {
+    font-family: var(--font-sans);
+    font-size: 10.5px;
+    font-weight: 500;
+    fill: var(--metro-text);
+  }
+
+  .tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--tooltip-bg);
+    border: 1px solid var(--tooltip-border);
+    box-shadow: var(--tooltip-shadow);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--text-primary);
+    z-index: 20;
+    display: none;
+    min-width: 185px;
+    max-width: 265px;
+  }
+
+  .tt-title {
+    font-weight: 600;
+    font-size: 11.5px;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+  }
+
+  .tt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 11px;
+  }
+
+  .tt-key {
+    color: var(--text-secondary);
+  }
+
+  .tt-val {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--text-primary);
+    text-align: right;
+  }
+
+  .tt-divider {
+    height: 1px;
+    background: var(--grid-color);
+    margin: 5px 0;
+  }
+
+  .tt-section {
+    font-size: 10.5px;
+    font-weight: 600;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .viz-caption {
+    margin-top: 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .viz-caption b {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .viz-sources {
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+
+  .viz-sources a {
+    color: var(--blue-text);
+    text-decoration: none;
+  }
+
+  .viz-sources a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 540px) {
+    .card {
+      padding: 10px 10px 14px;
+    }
+    .viz-title {
+      font-size: 16px;
+    }
+    .panel-label {
+      font-size: 12.5px;
+    }
+  }
+</style>
+<style>.ksc-bar{font-family:Inter,"Google Sans",Arial,sans-serif;max-width:900px;margin:0 auto;padding:10px 4px 6px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #D59C37}
+.ksc-bar b{color:#173452;letter-spacing:.12em;font-size:13px}.ksc-bar span{color:#007E87;font-size:12px;font-style:italic}
+.ksc-foot{font-family:Inter,"Google Sans",Arial,sans-serif;max-width:900px;margin:6px auto 14px;padding-top:6px;border-top:1px solid #C5D8E2;color:#546879;font-size:11px}
+.ksc-foot a{color:#007E87}</style></head>
+<body style="overflow: hidden;"><div class="ksc-bar"><b>KSCCN · FIGURE 4</b><span>Topology of Emergent Cybersecurity Domains</span></div>
+<div class="card" id="viz-card">
+  <h1 class="viz-title">Sub-Nanosecond Timing Tightens <b>Causal Diamonds</b> While PLOB Attenuation Bounds Quantum Links to Metro Scales</h1>
+
+  <!-- PANEL 1 -->
+  <section class="panel" aria-label="Panel A: Relativistic light-cone uncertainty across timing regimes">
+    <div class="panel-header">
+      <div class="panel-label"><span class="panel-tag">A</span>Relativistic Light-Cone Spatial Uncertainty Across Timing Regimes</div>
+      <div class="panel-legend" aria-label="Timing regime categories">
+        <span class="legend-item"><span class="legend-swatch" style="background: var(--blue);"></span>Optical (White Rabbit)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background: var(--cyan);"></span>Holdover &amp; 5G GNSS</span>
+        <span class="legend-item"><span class="legend-swatch" style="background: var(--red);"></span>Legacy (WAN NTP)</span>
+      </div>
+    </div>
+    <div class="panel-subtitle">One-way light-cone radius (c · Δt); two-way RTT bound is half this value.</div>
+    <div class="chart-wrap" id="wrap-panel-1">
+      <svg id="svg-panel-1" role="img" aria-label="Horizontal logarithmic bar chart of one-way relativistic light-cone radii from 0.155 meters to 2,998 kilometers" viewBox="0 0 772 244" height="244"><g><line x1="232" y1="8" x2="232" y2="206" class="axis-line"></line><line x1="232" y1="206" x2="232" y2="210" class="axis-line"></line><text x="232" y="223" text-anchor="start" class="tick-label">0.1 m</text><line x1="290.5" y1="8" x2="290.5" y2="206" class="grid-line"></line><line x1="290.5" y1="206" x2="290.5" y2="210" class="axis-line"></line><text x="290.5" y="223" text-anchor="middle" class="tick-label">1 m</text><line x1="349" y1="8" x2="349" y2="206" class="grid-line"></line><line x1="349" y1="206" x2="349" y2="210" class="axis-line"></line><text x="349" y="223" text-anchor="middle" class="tick-label">10 m</text><line x1="407.5" y1="8" x2="407.5" y2="206" class="grid-line"></line><line x1="407.5" y1="206" x2="407.5" y2="210" class="axis-line"></line><text x="407.5" y="223" text-anchor="middle" class="tick-label">100 m</text><line x1="466" y1="8" x2="466" y2="206" class="grid-line"></line><line x1="466" y1="206" x2="466" y2="210" class="axis-line"></line><text x="466" y="223" text-anchor="middle" class="tick-label">1 km</text><line x1="524.5" y1="8" x2="524.5" y2="206" class="grid-line"></line><line x1="524.5" y1="206" x2="524.5" y2="210" class="axis-line"></line><text x="524.5" y="223" text-anchor="middle" class="tick-label">10 km</text><line x1="583" y1="8" x2="583" y2="206" class="grid-line"></line><line x1="583" y1="206" x2="583" y2="210" class="axis-line"></line><text x="583" y="223" text-anchor="middle" class="tick-label">100 km</text><line x1="641.5" y1="8" x2="641.5" y2="206" class="grid-line"></line><line x1="641.5" y1="206" x2="641.5" y2="210" class="axis-line"></line><text x="641.5" y="223" text-anchor="middle" class="tick-label">1,000 km</text><line x1="700" y1="8" x2="700" y2="206" class="grid-line"></line><line x1="700" y1="206" x2="700" y2="210" class="axis-line"></line><text x="700" y="223" text-anchor="end" class="tick-label">10,000 km</text><line x1="232" y1="206" x2="700" y2="206" class="axis-line"></line><text x="466" y="240" text-anchor="middle" class="axis-title">One-Way Relativistic Light-Cone Radius (meters, log₁₀ scale)</text></g><line x1="669.3940111212837" y1="8" x2="669.3940111212837" y2="206" stroke="var(--text-secondary)" stroke-width="1" stroke-dasharray="3,3" opacity="0"></line><g><g style="cursor: pointer;"><rect x="0" y="8" width="772" height="33" fill="transparent"></rect><text x="222" y="28.5" text-anchor="end" class="bar-label">White Rabbit Fiber (16 km, 0.52 ns)</text><rect x="232" y="15" width="11.134404342962057" height="19" rx="2" ry="2" fill="var(--blue)"></rect><text x="249.13440434296206" y="28.5" text-anchor="start" class="bar-value" fill="var(--blue-text)">0.155 m</text></g><g style="cursor: pointer;"><rect x="0" y="41" width="772" height="33" fill="transparent"></rect><text x="222" y="61.5" text-anchor="end" class="bar-label">White Rabbit Fiber (950 km, 2.0 ns)</text><rect x="232" y="48" width="45.521848147443166" height="19" rx="2" ry="2" fill="var(--blue)"></rect><text x="283.52184814744317" y="61.5" text-anchor="start" class="bar-value" fill="var(--blue-text)">0.60 m</text></g><g style="cursor: pointer;"><rect x="0" y="74" width="772" height="33" fill="transparent"></rect><text x="222" y="94.5" text-anchor="end" class="bar-label">CSAC-SA65 Holdover (1 hr, 54 ns)</text><rect x="232" y="81" width="129.23937134930208" height="19" rx="2" ry="2" fill="var(--cyan)"></rect><text x="367.2393713493021" y="94.5" text-anchor="start" class="bar-value" fill="var(--cyan-text)">16.2 m</text></g><g style="cursor: pointer;"><rect x="0" y="107" width="772" height="33" fill="transparent"></rect><text x="222" y="127.5" text-anchor="end" class="bar-label">5G GNSS Sync Target (±100 ns)</text><rect x="232" y="114" width="144.89380281463434" height="19" rx="2" ry="2" fill="var(--cyan)"></rect><text x="382.89380281463434" y="127.5" text-anchor="start" class="bar-value" fill="var(--cyan-text)">30.0 m</text></g><g style="cursor: pointer;"><rect x="0" y="140" width="772" height="33" fill="transparent"></rect><text x="222" y="160.5" text-anchor="end" class="bar-label">CSAC-SA65 Holdover (24 hr, 1.0 µs)</text><rect x="232" y="147" width="203.39397230756236" height="19" rx="2" ry="2" fill="var(--cyan)"></rect><text x="441.39397230756236" y="160.5" text-anchor="start" class="bar-value" fill="var(--cyan-text)">299.8 m</text></g><g style="cursor: pointer;"><rect x="0" y="173" width="772" height="33" fill="transparent"></rect><text x="222" y="193.5" text-anchor="end" class="bar-label">Standard WAN NTP (~10 ms)</text><rect x="232" y="180" width="437.3940111212837" height="19" rx="2" ry="2" fill="var(--red)"></rect><text x="675.3940111212837" y="193.5" text-anchor="start" class="bar-value" fill="var(--red-text)">2,998 km</text></g></g></svg>
+      <div class="tooltip" id="tooltip-1" style="display: none; left: 380px; top: 131.984px;"><div class="tt-title">Standard WAN NTP (~10 ms)</div><div class="tt-row"><span class="tt-key">Timing Jitter (Δt)</span><span class="tt-val">10 ms</span></div><div class="tt-row"><span class="tt-key">1-Way Radius (c·Δt)</span><span class="tt-val">2,998 km</span></div><div class="tt-row"><span class="tt-key">2-Way RTT (c·Δt/2)</span><span class="tt-val">1,499 km</span></div></div>
+    </div>
+  </section>
+
+  <div class="separator"></div>
+
+  <!-- PANEL 2 -->
+  <section class="panel" aria-label="Panel B: PLOB repeaterless quantum capacity bound versus optical fiber distance">
+    <div class="panel-header">
+      <div class="panel-label"><span class="panel-tag">B</span>Repeaterless Quantum Capacity Bound (PLOB) vs. Fiber Distance</div>
+    </div>
+    <div class="panel-subtitle">Exact Pirandola–Laurenza–Ottaviani–Banchi capacity C<sub>PLOB</sub> = −log<sub>2</sub>(1 − η), where η = 10<sup>−αL/10</sup>.</div>
+    <div class="chart-wrap" id="wrap-panel-2">
+      <svg id="svg-panel-2" role="img" aria-label="Logarithmic line chart of PLOB quantum capacity bound from 5 km to 200 km for 0.20 dB/km SMF-28 and 0.16 dB/km ultra-low-loss optical fiber" viewBox="0 0 772 288" height="288"><rect x="62" y="14" width="172.5" height="232" fill="var(--metro-band)"></rect><g><line x1="62" y1="14" x2="752" y2="14" class="grid-line"></line><line x1="58" y1="14" x2="62" y2="14" class="axis-line"></line><text x="54" y="17.5" text-anchor="end" class="tick-label">10</text><line x1="59.5" y1="46.43220820119127" x2="62" y2="46.43220820119127" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="38.26157378100767" x2="62" y2="38.26157378100767" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="32.46441640238255" x2="62" y2="32.46441640238255" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="27.967791798808726" x2="62" y2="27.967791798808726" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="24.293781982198936" x2="62" y2="24.293781982198936" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="21.187450943338483" x2="62" y2="21.187450943338483" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="18.49662460357382" x2="62" y2="18.49662460357382" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="16.123147562015326" x2="62" y2="16.123147562015326" class="axis-line" opacity="0.6"></line><line x1="62" y1="60.400000000000006" x2="752" y2="60.400000000000006" class="grid-line"></line><line x1="58" y1="60.400000000000006" x2="62" y2="60.400000000000006" class="axis-line"></line><text x="54" y="63.900000000000006" text-anchor="end" class="tick-label">1</text><line x1="59.5" y1="92.83220820119126" x2="62" y2="92.83220820119126" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="84.66157378100766" x2="62" y2="84.66157378100766" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="78.86441640238255" x2="62" y2="78.86441640238255" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="74.36779179880872" x2="62" y2="74.36779179880872" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="70.69378198219894" x2="62" y2="70.69378198219894" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="67.58745094333848" x2="62" y2="67.58745094333848" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="64.89662460357383" x2="62" y2="64.89662460357383" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="62.523147562015325" x2="62" y2="62.523147562015325" class="axis-line" opacity="0.6"></line><line x1="62" y1="106.80000000000001" x2="752" y2="106.80000000000001" class="grid-line"></line><line x1="58" y1="106.80000000000001" x2="62" y2="106.80000000000001" class="axis-line"></line><text x="54" y="110.30000000000001" text-anchor="end" class="tick-label">0.1</text><line x1="59.5" y1="139.23220820119127" x2="62" y2="139.23220820119127" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="131.06157378100767" x2="62" y2="131.06157378100767" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="125.26441640238255" x2="62" y2="125.26441640238255" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="120.76779179880873" x2="62" y2="120.76779179880873" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="117.09378198219892" x2="62" y2="117.09378198219892" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="113.98745094333847" x2="62" y2="113.98745094333847" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="111.2966246035738" x2="62" y2="111.2966246035738" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="108.92314756201533" x2="62" y2="108.92314756201533" class="axis-line" opacity="0.6"></line><line x1="62" y1="153.2" x2="752" y2="153.2" class="grid-line"></line><line x1="58" y1="153.2" x2="62" y2="153.2" class="axis-line"></line><text x="54" y="156.7" text-anchor="end" class="tick-label">0.01</text><line x1="59.5" y1="185.63220820119125" x2="62" y2="185.63220820119125" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="177.46157378100764" x2="62" y2="177.46157378100764" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="171.66441640238253" x2="62" y2="171.66441640238253" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="167.1677917988087" x2="62" y2="167.1677917988087" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="163.49378198219893" x2="62" y2="163.49378198219893" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="160.38745094333848" x2="62" y2="160.38745094333848" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="157.6966246035738" x2="62" y2="157.6966246035738" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="155.32314756201535" x2="62" y2="155.32314756201535" class="axis-line" opacity="0.6"></line><line x1="62" y1="199.60000000000002" x2="752" y2="199.60000000000002" class="grid-line"></line><line x1="58" y1="199.60000000000002" x2="62" y2="199.60000000000002" class="axis-line"></line><text x="54" y="203.10000000000002" text-anchor="end" class="tick-label">0.001</text><line x1="59.5" y1="232.03220820119128" x2="62" y2="232.03220820119128" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="223.86157378100768" x2="62" y2="223.86157378100768" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="218.06441640238256" x2="62" y2="218.06441640238256" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="213.56779179880874" x2="62" y2="213.56779179880874" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="209.8937819821989" x2="62" y2="209.8937819821989" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="206.78745094333846" x2="62" y2="206.78745094333846" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="204.0966246035738" x2="62" y2="204.0966246035738" class="axis-line" opacity="0.6"></line><line x1="59.5" y1="201.7231475620153" x2="62" y2="201.7231475620153" class="axis-line" opacity="0.6"></line><line x1="62" y1="246" x2="752" y2="246" class="axis-line"></line><line x1="58" y1="246" x2="62" y2="246" class="axis-line"></line><text x="54" y="249.5" text-anchor="end" class="tick-label">0.0001</text><line x1="62" y1="14" x2="62" y2="246" class="axis-line"></line><line x1="62" y1="246" x2="62" y2="250" class="axis-line"></line><text x="62" y="263" text-anchor="middle" class="tick-label">0</text><line x1="148.25" y1="14" x2="148.25" y2="246" class="grid-line"></line><line x1="148.25" y1="246" x2="148.25" y2="250" class="axis-line"></line><text x="148.25" y="263" text-anchor="middle" class="tick-label">25</text><line x1="234.5" y1="14" x2="234.5" y2="246" class="grid-line"></line><line x1="234.5" y1="246" x2="234.5" y2="250" class="axis-line"></line><text x="234.5" y="263" text-anchor="middle" class="tick-label">50</text><line x1="320.75" y1="14" x2="320.75" y2="246" class="grid-line"></line><line x1="320.75" y1="246" x2="320.75" y2="250" class="axis-line"></line><text x="320.75" y="263" text-anchor="middle" class="tick-label">75</text><line x1="407" y1="14" x2="407" y2="246" class="grid-line"></line><line x1="407" y1="246" x2="407" y2="250" class="axis-line"></line><text x="407" y="263" text-anchor="middle" class="tick-label">100</text><line x1="493.25" y1="14" x2="493.25" y2="246" class="grid-line"></line><line x1="493.25" y1="246" x2="493.25" y2="250" class="axis-line"></line><text x="493.25" y="263" text-anchor="middle" class="tick-label">125</text><line x1="579.5" y1="14" x2="579.5" y2="246" class="grid-line"></line><line x1="579.5" y1="246" x2="579.5" y2="250" class="axis-line"></line><text x="579.5" y="263" text-anchor="middle" class="tick-label">150</text><line x1="665.75" y1="14" x2="665.75" y2="246" class="grid-line"></line><line x1="665.75" y1="246" x2="665.75" y2="250" class="axis-line"></line><text x="665.75" y="263" text-anchor="middle" class="tick-label">175</text><line x1="752" y1="14" x2="752" y2="246" class="grid-line"></line><line x1="752" y1="246" x2="752" y2="250" class="axis-line"></line><text x="752" y="263" text-anchor="middle" class="tick-label">200</text><line x1="234.5" y1="14" x2="234.5" y2="246" stroke="var(--metro-border)" stroke-width="1.2" stroke-dasharray="4,3"></line><text x="407" y="283" text-anchor="middle" class="axis-title">Optical Fiber Distance (km)</text><text x="13" y="130" text-anchor="middle" class="axis-title" transform="rotate(-90 13 130)">PLOB Capacity (bits/mode, log₁₀)</text></g><text x="148.25" y="202.87496184685682" text-anchor="middle" class="metro-label"><tspan x="148.25" dy="0">Metropolitan</tspan><tspan x="148.25" dy="13">Practical Envelope</tspan><tspan x="148.25" dy="13" style="font-weight:400;opacity:0.9;">(≤ 50 km)</tspan></text><path d="M79.25,41.37 L82.70,43.32 L86.15,45.10 L89.60,46.74 L93.05,48.28 L96.50,49.73 L99.95,51.11 L103.40,52.44 L106.85,53.71 L110.30,54.94 L113.75,56.13 L117.20,57.29 L120.65,58.42 L124.10,59.52 L127.55,60.60 L131.00,61.65 L134.45,62.69 L137.90,63.71 L141.35,64.71 L144.80,65.70 L148.25,66.68 L151.70,67.64 L155.15,68.59 L158.60,69.52 L162.05,70.45 L165.50,71.37 L168.95,72.28 L172.40,73.18 L175.85,74.07 L179.30,74.96 L182.75,75.84 L186.20,76.71 L189.65,77.58 L193.10,78.44 L196.55,79.30 L200.00,80.15 L203.45,80.99 L206.90,81.83 L210.35,82.67 L213.80,83.50 L217.25,84.33 L220.70,85.15 L224.15,85.98 L227.60,86.79 L231.05,87.61 L234.50,88.42 L237.95,89.23 L241.40,90.04 L244.85,90.84 L248.30,91.64 L251.75,92.44 L255.20,93.24 L258.65,94.03 L262.10,94.82 L265.55,95.61 L269.00,96.40 L272.45,97.19 L275.90,97.97 L279.35,98.75 L282.80,99.53 L286.25,100.31 L289.70,101.09 L293.15,101.87 L296.60,102.65 L300.05,103.42 L303.50,104.19 L306.95,104.96 L310.40,105.74 L313.85,106.50 L317.30,107.27 L320.75,108.04 L324.20,108.81 L327.65,109.57 L331.10,110.34 L334.55,111.10 L338.00,111.87 L341.45,112.63 L344.90,113.39 L348.35,114.15 L351.80,114.91 L355.25,115.67 L358.70,116.43 L362.15,117.19 L365.60,117.95 L369.05,118.70 L372.50,119.46 L375.95,120.21 L379.40,120.97 L382.85,121.73 L386.30,122.48 L389.75,123.23 L393.20,123.99 L396.65,124.74 L400.10,125.49 L403.55,126.25 L407.00,127.00 L410.45,127.75 L413.90,128.50 L417.35,129.25 L420.80,130.00 L424.25,130.75 L427.70,131.50 L431.15,132.25 L434.60,133.00 L438.05,133.75 L441.50,134.50 L444.95,135.25 L448.40,136.00 L451.85,136.75 L455.30,137.50 L458.75,138.24 L462.20,138.99 L465.65,139.74 L469.10,140.49 L472.55,141.23 L476.00,141.98 L479.45,142.73 L482.90,143.47 L486.35,144.22 L489.80,144.97 L493.25,145.71 L496.70,146.46 L500.15,147.21 L503.60,147.95 L507.05,148.70 L510.50,149.44 L513.95,150.19 L517.40,150.93 L520.85,151.68 L524.30,152.42 L527.75,153.17 L531.20,153.91 L534.65,154.66 L538.10,155.40 L541.55,156.15 L545.00,156.89 L548.45,157.64 L551.90,158.38 L555.35,159.13 L558.80,159.87 L562.25,160.61 L565.70,161.36 L569.15,162.10 L572.60,162.85 L576.05,163.59 L579.50,164.33 L582.95,165.08 L586.40,165.82 L589.85,166.57 L593.30,167.31 L596.75,168.05 L600.20,168.80 L603.65,169.54 L607.10,170.28 L610.55,171.03 L614.00,171.77 L617.45,172.51 L620.90,173.26 L624.35,174.00 L627.80,174.74 L631.25,175.49 L634.70,176.23 L638.15,176.97 L641.60,177.72 L645.05,178.46 L648.50,179.20 L651.95,179.95 L655.40,180.69 L658.85,181.43 L662.30,182.18 L665.75,182.92 L669.20,183.66 L672.65,184.40 L676.10,185.15 L679.55,185.89 L683.00,186.63 L686.45,187.38 L689.90,188.12 L693.35,188.86 L696.80,189.60 L700.25,190.35 L703.70,191.09 L707.15,191.83 L710.60,192.58 L714.05,193.32 L717.50,194.06 L720.95,194.80 L724.40,195.55 L727.85,196.29 L731.30,197.03 L734.75,197.77 L738.20,198.52 L741.65,199.26 L745.10,200.00 L748.55,200.75 L752.00,201.49" fill="none" stroke="var(--cyan)" stroke-width="2.2" stroke-dasharray="6,4" stroke-linecap="round"></path><path d="M79.25,43.78 L82.70,45.93 L86.15,47.90 L89.60,49.73 L93.05,51.45 L96.50,53.08 L99.95,54.64 L103.40,56.13 L106.85,57.57 L110.30,58.97 L113.75,60.33 L117.20,61.65 L120.65,62.95 L124.10,64.21 L127.55,65.46 L131.00,66.68 L134.45,67.87 L137.90,69.06 L141.35,70.22 L144.80,71.37 L148.25,72.51 L151.70,73.63 L155.15,74.74 L158.60,75.84 L162.05,76.93 L165.50,78.01 L168.95,79.08 L172.40,80.15 L175.85,81.20 L179.30,82.25 L182.75,83.29 L186.20,84.33 L189.65,85.36 L193.10,86.39 L196.55,87.41 L200.00,88.42 L203.45,89.43 L206.90,90.44 L210.35,91.44 L213.80,92.44 L217.25,93.43 L220.70,94.43 L224.15,95.41 L227.60,96.40 L231.05,97.38 L234.50,98.36 L237.95,99.34 L241.40,100.31 L244.85,101.29 L248.30,102.26 L251.75,103.23 L255.20,104.19 L258.65,105.16 L262.10,106.12 L265.55,107.08 L269.00,108.04 L272.45,109.00 L275.90,109.96 L279.35,110.91 L282.80,111.87 L286.25,112.82 L289.70,113.77 L293.15,114.72 L296.60,115.67 L300.05,116.62 L303.50,117.57 L306.95,118.51 L310.40,119.46 L313.85,120.40 L317.30,121.35 L320.75,122.29 L324.20,123.23 L327.65,124.18 L331.10,125.12 L334.55,126.06 L338.00,127.00 L341.45,127.94 L344.90,128.88 L348.35,129.82 L351.80,130.75 L355.25,131.69 L358.70,132.63 L362.15,133.57 L365.60,134.50 L369.05,135.44 L372.50,136.37 L375.95,137.31 L379.40,138.24 L382.85,139.18 L386.30,140.11 L389.75,141.05 L393.20,141.98 L396.65,142.91 L400.10,143.85 L403.55,144.78 L407.00,145.71 L410.45,146.65 L413.90,147.58 L417.35,148.51 L420.80,149.44 L424.25,150.37 L427.70,151.31 L431.15,152.24 L434.60,153.17 L438.05,154.10 L441.50,155.03 L444.95,155.96 L448.40,156.89 L451.85,157.82 L455.30,158.75 L458.75,159.68 L462.20,160.61 L465.65,161.54 L469.10,162.47 L472.55,163.40 L476.00,164.33 L479.45,165.26 L482.90,166.19 L486.35,167.12 L489.80,168.05 L493.25,168.98 L496.70,169.91 L500.15,170.84 L503.60,171.77 L507.05,172.70 L510.50,173.63 L513.95,174.56 L517.40,175.49 L520.85,176.42 L524.30,177.35 L527.75,178.27 L531.20,179.20 L534.65,180.13 L538.10,181.06 L541.55,181.99 L545.00,182.92 L548.45,183.85 L551.90,184.78 L555.35,185.70 L558.80,186.63 L562.25,187.56 L565.70,188.49 L569.15,189.42 L572.60,190.35 L576.05,191.28 L579.50,192.20 L582.95,193.13 L586.40,194.06 L589.85,194.99 L593.30,195.92 L596.75,196.85 L600.20,197.77 L603.65,198.70 L607.10,199.63 L610.55,200.56 L614.00,201.49 L617.45,202.42 L620.90,203.34 L624.35,204.27 L627.80,205.20 L631.25,206.13 L634.70,207.06 L638.15,207.99 L641.60,208.91 L645.05,209.84 L648.50,210.77 L651.95,211.70 L655.40,212.63 L658.85,213.55 L662.30,214.48 L665.75,215.41 L669.20,216.34 L672.65,217.27 L676.10,218.20 L679.55,219.12 L683.00,220.05 L686.45,220.98 L689.90,221.91 L693.35,222.84 L696.80,223.76 L700.25,224.69 L703.70,225.62 L707.15,226.55 L710.60,227.48 L714.05,228.40 L717.50,229.33 L720.95,230.26 L724.40,231.19 L727.85,232.12 L731.30,233.04 L734.75,233.97 L738.20,234.90 L741.65,235.83 L745.10,236.76 L748.55,237.69 L752.00,238.61" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round"></path><g><circle cx="79.25" cy="41.367815258893984" r="2.2" fill="var(--cyan)" stroke="var(--bg)" stroke-width="1"></circle><circle cx="79.25" cy="43.777828134536804" r="2.5" fill="var(--blue)" stroke="var(--bg)" stroke-width="1"></circle><circle cx="96.5" cy="49.728446786952865" r="3.2" fill="var(--cyan)" stroke="var(--bg)" stroke-width="1"></circle><circle cx="96.5" cy="53.078011895403726" r="4.3" fill="var(--blue)" stroke="var(--bg)" stroke-width="1.6"></circle><circle cx="131" cy="61.654994049471824" r="2.2" fill="var(--cyan)" stroke="var(--bg)" stroke-width="1"></circle><circle cx="131" cy="66.67509944077011" r="2.5" fill="var(--blue)" stroke="var(--bg)" stroke-width="1"></circle><circle cx="182.75" cy="75.83932896799158" r="2.2" fill="var(--cyan)" stroke="var(--bg)" stroke-width="1"></circle><circle cx="182.75" cy="83.29352156907015" r="2.5" fill="var(--blue)" stroke="var(--bg)" stroke-width="1"></circle><circle cx="234.5" cy="88.4206399761654" r="3.2" fill="var(--cyan)" stroke="var(--bg)" stroke-width="1"></circle><circle cx="234.5" cy="98.36205980097239" r="4.3" fill="var(--blue)" stroke="var(--bg)" stroke-width="1.6"></circle><circle cx="320.75" cy="108.0412946098088" r="2.2" fill="var(--cyan)" stroke="var(--bg)" stroke-width="1"></circle><circle cx="320.75" cy="122.29137964755645" r="2.5" fill="var(--blue)" stroke="var(--bg)" stroke-width="1"></circle><circle cx="407" cy="126.9983964871009" r="3.2" fill="var(--cyan)" stroke="var(--bg)" stroke-width="1"></circle><circle cx="407" cy="145.71252469629718" r="4.3" fill="var(--blue)" stroke="var(--bg)" stroke-width="1.6"></circle><circle cx="579.5" cy="164.3338967823864" r="2.2" fill="var(--cyan)" stroke="var(--bg)" stroke-width="1"></circle><circle cx="579.5" cy="192.21004223726186" r="2.5" fill="var(--blue)" stroke="var(--bg)" stroke-width="1"></circle><circle cx="752" cy="201.47834730845292" r="2.2" fill="var(--cyan)" stroke="var(--bg)" stroke-width="1"></circle><circle cx="752" cy="238.65198036678038" r="2.5" fill="var(--blue)" stroke="var(--bg)" stroke-width="1"></circle></g><g><line x1="96.5" y1="59.078011895403726" x2="96.5" y2="78.15819838458148" stroke="var(--blue-text)" stroke-width="0.9" opacity="0.65"></line><text x="92.5" y="89.15819838458148" text-anchor="start" class="callout-text">10 km: 1.44</text><line x1="232.5" y1="104.36205980097239" x2="216.70000000000002" y2="119.76104100595634" stroke="var(--blue-text)" stroke-width="0.9" opacity="0.65"></line><text x="220.70000000000002" y="129.76104100595634" text-anchor="end" class="callout-text">50 km: 0.152</text><line x1="405" y1="151.71252469629718" x2="389.2" y2="168.85186734572102" stroke="var(--blue-text)" stroke-width="0.9" opacity="0.65"></line><text x="393.2" y="178.85186734572102" text-anchor="end" class="callout-text">100 km: 0.0145</text></g><g><line x1="460.40000000000003" y1="101.9553557632066" x2="462.2" y2="133.99151034341133" stroke="var(--cyan)" stroke-width="1" opacity="0.65"></line><line x1="448.40000000000003" y1="91.4553557632066" x2="464.40000000000003" y2="91.4553557632066" stroke="var(--cyan)" stroke-width="2.2" stroke-dasharray="5,3"></line><text x="469.40000000000003" y="94.9553557632066" text-anchor="start" class="curve-label" fill="var(--cyan-text)">Ultra-Low-Loss Fiber (0.16 dB/km)</text><line x1="572.5999999999999" y1="210.56104100595633" x2="572.5999999999999" y2="196.34724863106948" stroke="var(--blue)" stroke-width="1" opacity="0.65"></line><line x1="441.50000000000006" y1="219.06104100595633" x2="457.50000000000006" y2="219.06104100595633" stroke="var(--blue)" stroke-width="2.4"></line><text x="462.50000000000006" y="222.56104100595633" text-anchor="start" class="curve-label" fill="var(--blue-text)">Standard SMF-28 (0.20 dB/km)</text></g><line x1="62" y1="14" x2="62" y2="246" stroke="var(--text-secondary)" stroke-width="1" stroke-dasharray="3,3" opacity="0"></line><circle r="5" fill="var(--cyan)" stroke="var(--bg)" stroke-width="1.8" opacity="0"></circle><circle r="5" fill="var(--blue)" stroke="var(--bg)" stroke-width="1.8" opacity="0"></circle><rect x="62" y="14" width="690" height="232" fill="transparent" style="cursor: crosshair;"></rect></svg>
+      <div class="tooltip" id="tooltip-2"></div>
+    </div>
+  </section>
+
+  <p class="viz-caption">Physical laws strictly constrain spacetime-anchored cybersecurity. <b>Top:</b> One-way relativistic light-cone uncertainty (c × Δt) spans more than seven orders of magnitude across operational clocks, tightening from 2,998 km under 10 ms WAN NTP to 299.8 m after 24-hour CSAC-SA65 holdover, 30.0 m at 5G GNSS limits (±100 ns), and 0.155 m over 16 km White Rabbit fiber (0.52 ns). <b>Bottom:</b> Without quantum repeaters, the PLOB capacity bound decays exponentially with fiber distance, dropping on standard 0.20 dB/km fiber from 1.438 bits/mode at 10 km to 0.152 at 50 km and 0.0145 at 100 km—constraining near-term quantum position verification to metropolitan corridors.</p>
+
+  <div class="viz-sources">
+    Data sources:
+    <a href="https://www.mdpi.com/2079-9292/14/5/970" target="_blank" rel="noopener noreferrer">MDPI Electronics (White Rabbit Timing)</a>,
+    <a href="https://rfessentials.com/resources/rf-glossary/csac/" target="_blank" rel="noopener noreferrer">RF Essentials (CSAC Holdover)</a>,
+    <a href="https://www.viavisolutions.com/en-us/products/chip-scale-atomic-clock-gpsdo-csac" target="_blank" rel="noopener noreferrer">VIAVI Solutions (CSAC GPSDO)</a>,
+    <a href="https://pure.york.ac.uk/portal/en/publications/fundamental-limits-of-repeaterless-quantum-communications/" target="_blank" rel="noopener noreferrer">Pirandola et al., University of York (PLOB Bound)</a>, and analytical physical calculations.
+  </div>
+</div>
+
+<script>
+(function () {
+  // Theme synchronization with host page
+  function applyTheme(theme) {
+    if (theme === 'dark' || theme === 'light') {
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+  }
+  window.addEventListener('message', function (event) {
+    if (event.data && (event.data.theme === 'light' || event.data.theme === 'dark')) {
+      applyTheme(event.data.theme);
+    }
+  });
+
+  // Grounded datasets from S_S414 and specification
+  const panel1Data = [
+    {
+      regime: 'White Rabbit Fiber (16 km, 0.52 ns)',
+      dt_label: '0.52 ns',
+      radius_m: 0.155,
+      two_way_m: 0.077,
+      display: '0.155 m',
+      two_way_display: '0.077 m',
+      tier: 'Optical',
+      colorVar: 'var(--blue)',
+      textVar: 'var(--blue-text)'
+    },
+    {
+      regime: 'White Rabbit Fiber (950 km, 2.0 ns)',
+      dt_label: '2.0 ns',
+      radius_m: 0.600,
+      two_way_m: 0.300,
+      display: '0.60 m',
+      two_way_display: '0.300 m',
+      tier: 'Optical',
+      colorVar: 'var(--blue)',
+      textVar: 'var(--blue-text)'
+    },
+    {
+      regime: 'CSAC-SA65 Holdover (1 hr, 54 ns)',
+      dt_label: '54 ns',
+      radius_m: 16.189,
+      two_way_m: 8.094,
+      display: '16.2 m',
+      two_way_display: '8.09 m',
+      tier: 'Holdover',
+      colorVar: 'var(--cyan)',
+      textVar: 'var(--cyan-text)'
+    },
+    {
+      regime: '5G GNSS Sync Target (\u00b1100 ns)',
+      dt_label: '100 ns',
+      radius_m: 29.979,
+      two_way_m: 14.990,
+      display: '30.0 m',
+      two_way_display: '15.0 m',
+      tier: 'GNSS',
+      colorVar: 'var(--cyan)',
+      textVar: 'var(--cyan-text)'
+    },
+    {
+      regime: 'CSAC-SA65 Holdover (24 hr, 1.0 \u00b5s)',
+      dt_label: '1.0 \u00b5s',
+      radius_m: 299.792,
+      two_way_m: 149.896,
+      display: '299.8 m',
+      two_way_display: '149.9 m',
+      tier: 'Holdover',
+      colorVar: 'var(--cyan)',
+      textVar: 'var(--cyan-text)'
+    },
+    {
+      regime: 'Standard WAN NTP (~10 ms)',
+      dt_label: '10 ms',
+      radius_m: 2997924.58,
+      two_way_m: 1498962.29,
+      display: '2,998 km',
+      two_way_display: '1,499 km',
+      tier: 'Legacy',
+      colorVar: 'var(--red)',
+      textVar: 'var(--red-text)'
+    }
+  ];
+
+  const panel2Points = [
+    { km: 5,   plob_020: 2.281584, plob_016: 2.571440 },
+    { km: 10,  plob_020: 1.438141, plob_016: 1.698206 },
+    { km: 20,  plob_020: 0.732421, plob_016: 0.939621 },
+    { km: 35,  plob_020: 0.321074, plob_016: 0.464789 },
+    { km: 50,  plob_020: 0.152003, plob_016: 0.248947 },
+    { km: 75,  plob_020: 0.046359, plob_016: 0.094026 },
+    { km: 100, plob_020: 0.014500, plob_016: 0.036702 },
+    { km: 150, plob_020: 0.001443, plob_016: 0.005755 },
+    { km: 200, plob_020: 0.000144, plob_016: 0.000911 }
+  ];
+
+  function calcPLOB(L, alpha) {
+    const loss = alpha * L;
+    const eta = Math.pow(10, -loss / 10);
+    const plob = -Math.log2(1 - eta);
+    return { loss, eta, plob };
+  }
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, text) {
+    const node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (const k in attrs) {
+        node.setAttribute(k, attrs[k]);
+      }
+    }
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function formatCompact(val) {
+    if (val >= 1) return val.toFixed(3);
+    if (val >= 0.1) return val.toFixed(3);
+    if (val >= 0.01) return val.toFixed(4);
+    if (val >= 0.001) return val.toFixed(5);
+    return val.toFixed(6);
+  }
+
+  function formatEta(eta) {
+    if (eta >= 0.01) return eta.toFixed(4);
+    if (eta >= 0.0001) return eta.toFixed(6);
+    return eta.toExponential(2);
+  }
+
+  // ==================== PANEL 1 ====================
+  function renderPanel1() {
+    const wrap = document.getElementById('wrap-panel-1');
+    const svg = document.getElementById('svg-panel-1');
+    const tooltip = document.getElementById('tooltip-1');
+    const width = Math.max(280, Math.floor(wrap.clientWidth));
+    const isNarrow = width < 540;
+
+    svg.innerHTML = '';
+
+    const margin = isNarrow
+      ? { top: 8, right: 64, bottom: 38, left: 10 }
+      : { top: 8, right: 72, bottom: 38, left: 232 };
+
+    const rowHeight = isNarrow ? 44 : 33;
+    const barHeight = isNarrow ? 14 : 19;
+    const plotW = Math.max(120, width - margin.left - margin.right);
+    const plotH = panel1Data.length * rowHeight;
+    const height = margin.top + plotH + margin.bottom;
+
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.setAttribute('height', height);
+
+    // Log10 domain: 0.1 m (-1) to 10,000,000 m (7)
+    const minLog = -1;
+    const maxLog = 7;
+    function xScale(m) {
+      const lg = Math.log10(m);
+      return margin.left + ((lg - minLog) / (maxLog - minLog)) * plotW;
+    }
+
+    // Decade ticks
+    const decades = [
+      { exp: -1, label: '0.1 m' },
+      { exp: 0,  label: '1 m' },
+      { exp: 1,  label: '10 m' },
+      { exp: 2,  label: '100 m' },
+      { exp: 3,  label: '1 km' },
+      { exp: 4,  label: '10 km' },
+      { exp: 5,  label: '100 km' },
+      { exp: 6,  label: '1,000 km' },
+      { exp: 7,  label: '10,000 km' }
+    ];
+
+    const gridG = el('g');
+    decades.forEach((d, idx) => {
+      const x = xScale(Math.pow(10, d.exp));
+      gridG.appendChild(el('line', {
+        x1: x, y1: margin.top, x2: x, y2: margin.top + plotH,
+        class: idx === 0 ? 'axis-line' : 'grid-line'
+      }));
+      // Tick mark
+      gridG.appendChild(el('line', {
+        x1: x, y1: margin.top + plotH, x2: x, y2: margin.top + plotH + 4,
+        class: 'axis-line'
+      }));
+      // Avoid crowding on narrow screens
+      const showLabel = isNarrow
+        ? (d.exp === -1 || d.exp === 1 || d.exp === 3 || d.exp === 5 || d.exp === 7)
+        : (width < 660 ? d.exp !== 7 : true);
+      if (showLabel) {
+        gridG.appendChild(el('text', {
+          x: x,
+          y: margin.top + plotH + 17,
+          'text-anchor': idx === 0 ? 'start' : (d.exp === 7 ? 'end' : 'middle'),
+          class: 'tick-label'
+        }, d.label));
+      }
+    });
+
+    // Bottom axis line
+    gridG.appendChild(el('line', {
+      x1: margin.left, y1: margin.top + plotH,
+      x2: margin.left + plotW, y2: margin.top + plotH,
+      class: 'axis-line'
+    }));
+
+    // X-axis title
+    gridG.appendChild(el('text', {
+      x: margin.left + plotW / 2,
+      y: height - 4,
+      'text-anchor': 'middle',
+      class: 'axis-title'
+    }, 'One-Way Relativistic Light-Cone Radius (meters, log\u2081\u2080 scale)'));
+
+    svg.appendChild(gridG);
+
+    // Crosshair line (hidden by default)
+    const crosshair = el('line', {
+      x1: margin.left, y1: margin.top,
+      x2: margin.left, y2: margin.top + plotH,
+      stroke: 'var(--text-secondary)',
+      'stroke-width': 1,
+      'stroke-dasharray': '3,3',
+      opacity: 0
+    });
+    svg.appendChild(crosshair);
+
+    // Bars & interactive rows
+    const barsG = el('g');
+    panel1Data.forEach((d, i) => {
+      const rowTop = margin.top + i * rowHeight;
+      const barY = isNarrow ? rowTop + 22 : rowTop + (rowHeight - barHeight) / 2;
+      const x0 = xScale(0.1);
+      const x1 = xScale(d.radius_m);
+      const barW = Math.max(4, x1 - x0);
+
+      const rowG = el('g', { style: 'cursor: pointer;' });
+
+      // Hover highlight rect
+      const hitRect = el('rect', {
+        x: 0,
+        y: rowTop,
+        width: width,
+        height: rowHeight,
+        fill: 'transparent'
+      });
+      rowG.appendChild(hitRect);
+
+      // Regime label
+      if (isNarrow) {
+        rowG.appendChild(el('text', {
+          x: margin.left,
+          y: rowTop + 15,
+          'text-anchor': 'start',
+          class: 'bar-label'
+        }, d.regime));
+      } else {
+        rowG.appendChild(el('text', {
+          x: margin.left - 10,
+          y: barY + barHeight / 2 + 4,
+          'text-anchor': 'end',
+          class: 'bar-label'
+        }, d.regime));
+      }
+
+      // Bar rect
+      rowG.appendChild(el('rect', {
+        x: x0,
+        y: barY,
+        width: barW,
+        height: barHeight,
+        rx: 2,
+        ry: 2,
+        fill: d.colorVar
+      }));
+
+      // Direct value label at bar tip
+      rowG.appendChild(el('text', {
+        x: x0 + barW + 6,
+        y: barY + barHeight / 2 + 4,
+        'text-anchor': 'start',
+        class: 'bar-value',
+        fill: d.textVar
+      }, d.display));
+
+      rowG.addEventListener('mouseenter', function (evt) {
+        hitRect.setAttribute('fill', 'var(--row-hover)');
+        crosshair.setAttribute('x1', x1);
+        crosshair.setAttribute('x2', x1);
+        crosshair.setAttribute('opacity', '0.8');
+
+        tooltip.innerHTML =
+          `<div class="tt-title">${d.regime}</div>` +
+          `<div class="tt-row"><span class="tt-key">Timing Jitter (&Delta;t)</span><span class="tt-val">${d.dt_label}</span></div>` +
+          `<div class="tt-row"><span class="tt-key">1-Way Radius (c&middot;&Delta;t)</span><span class="tt-val">${d.display}</span></div>` +
+          `<div class="tt-row"><span class="tt-key">2-Way RTT (c&middot;&Delta;t/2)</span><span class="tt-val">${d.two_way_display}</span></div>`;
+        tooltip.style.display = 'block';
+        positionTooltip(tooltip, wrap, x1, barY + barHeight / 2);
+      });
+
+      rowG.addEventListener('mousemove', function (evt) {
+        const rect = wrap.getBoundingClientRect();
+        const mx = evt.clientX - rect.left;
+        const my = evt.clientY - rect.top;
+        positionTooltip(tooltip, wrap, mx, my);
+      });
+
+      rowG.addEventListener('mouseleave', function () {
+        hitRect.setAttribute('fill', 'transparent');
+        crosshair.setAttribute('opacity', '0');
+        tooltip.style.display = 'none';
+      });
+
+      barsG.appendChild(rowG);
+    });
+    svg.appendChild(barsG);
+  }
+
+  // ==================== PANEL 2 ====================
+  function renderPanel2() {
+    const wrap = document.getElementById('wrap-panel-2');
+    const svg = document.getElementById('svg-panel-2');
+    const tooltip = document.getElementById('tooltip-2');
+    const width = Math.max(280, Math.floor(wrap.clientWidth));
+    const isNarrow = width < 520;
+
+    svg.innerHTML = '';
+
+    const margin = isNarrow
+      ? { top: 14, right: 14, bottom: 42, left: 52 }
+      : { top: 14, right: 20, bottom: 42, left: 62 };
+
+    const plotW = Math.max(160, width - margin.left - margin.right);
+    const plotH = 232;
+    const height = margin.top + plotH + margin.bottom;
+
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.setAttribute('height', height);
+
+    // X scale: linear 0..200 km
+    function xScale(km) {
+      return margin.left + (km / 200) * plotW;
+    }
+
+    // Y scale: log10 0.0001 (-4) to 10 (1)
+    const minYLog = -4;
+    const maxYLog = 1;
+    function yScale(val) {
+      const lg = Math.log10(val);
+      return margin.top + ((maxYLog - lg) / (maxYLog - minYLog)) * plotH;
+    }
+
+    // 1. Metropolitan Practical Envelope shading (0–50 km)
+    const metroX0 = xScale(0);
+    const metroX1 = xScale(50);
+    svg.appendChild(el('rect', {
+      x: metroX0,
+      y: margin.top,
+      width: metroX1 - metroX0,
+      height: plotH,
+      fill: 'var(--metro-band)'
+    }));
+
+    // 2. Grid lines & axes
+    const gridG = el('g');
+    const yTicks = [
+      { exp: 1,  label: '10' },
+      { exp: 0,  label: '1' },
+      { exp: -1, label: '0.1' },
+      { exp: -2, label: '0.01' },
+      { exp: -3, label: '0.001' },
+      { exp: -4, label: '0.0001' }
+    ];
+
+    yTicks.forEach((t, idx) => {
+      const y = yScale(Math.pow(10, t.exp));
+      gridG.appendChild(el('line', {
+        x1: margin.left, y1: y, x2: margin.left + plotW, y2: y,
+        class: t.exp === -4 ? 'axis-line' : 'grid-line'
+      }));
+      gridG.appendChild(el('line', {
+        x1: margin.left - 4, y1: y, x2: margin.left, y2: y,
+        class: 'axis-line'
+      }));
+      gridG.appendChild(el('text', {
+        x: margin.left - 8,
+        y: y + 3.5,
+        'text-anchor': 'end',
+        class: 'tick-label'
+      }, t.label));
+
+      // Minor log ticks on Y-axis
+      if (t.exp > -4) {
+        [2, 3, 4, 5, 6, 7, 8, 9].forEach(m => {
+          const my = yScale(m * Math.pow(10, t.exp - 1));
+          gridG.appendChild(el('line', {
+            x1: margin.left - 2.5, y1: my, x2: margin.left, y2: my,
+            class: 'axis-line',
+            opacity: '0.6'
+          }));
+        });
+      }
+    });
+
+    const xTicks = isNarrow ? [0, 50, 100, 150, 200] : [0, 25, 50, 75, 100, 125, 150, 175, 200];
+    xTicks.forEach(km => {
+      const x = xScale(km);
+      gridG.appendChild(el('line', {
+        x1: x, y1: margin.top, x2: x, y2: margin.top + plotH,
+        class: km === 0 ? 'axis-line' : 'grid-line'
+      }));
+      gridG.appendChild(el('line', {
+        x1: x, y1: margin.top + plotH, x2: x, y2: margin.top + plotH + 4,
+        class: 'axis-line'
+      }));
+      gridG.appendChild(el('text', {
+        x: x,
+        y: margin.top + plotH + 17,
+        'text-anchor': 'middle',
+        class: 'tick-label'
+      }, String(km)));
+    });
+
+    // Metro boundary line at 50 km
+    gridG.appendChild(el('line', {
+      x1: metroX1, y1: margin.top,
+      x2: metroX1, y2: margin.top + plotH,
+      stroke: 'var(--metro-border)',
+      'stroke-width': 1.2,
+      'stroke-dasharray': '4,3'
+    }));
+
+    // Axis titles
+    gridG.appendChild(el('text', {
+      x: margin.left + plotW / 2,
+      y: height - 5,
+      'text-anchor': 'middle',
+      class: 'axis-title'
+    }, 'Optical Fiber Distance (km)'));
+
+    const yTitleX = isNarrow ? 11 : 13;
+    const yTitleY = margin.top + plotH / 2;
+    gridG.appendChild(el('text', {
+      x: yTitleX,
+      y: yTitleY,
+      'text-anchor': 'middle',
+      class: 'axis-title',
+      transform: `rotate(-90 ${yTitleX} ${yTitleY})`
+    }, 'PLOB Capacity (bits/mode, log\u2081\u2080)'));
+
+    svg.appendChild(gridG);
+
+    // Metropolitan label in lower-left empty region of shaded band
+    const metroLabelX = xScale(25);
+    const metroLabelY = yScale(0.00085);
+    const metroText = el('text', {
+      x: metroLabelX,
+      y: metroLabelY,
+      'text-anchor': 'middle',
+      class: 'metro-label'
+    });
+    const tspan1 = el('tspan', { x: metroLabelX, dy: '0' }, 'Metropolitan');
+    const tspan2 = el('tspan', { x: metroLabelX, dy: '13' }, isNarrow ? 'Envelope' : 'Practical Envelope');
+    const tspan3 = el('tspan', { x: metroLabelX, dy: '13', style: 'font-weight:400;opacity:0.9;' }, '(\u2264 50 km)');
+    metroText.appendChild(tspan1);
+    metroText.appendChild(tspan2);
+    metroText.appendChild(tspan3);
+    svg.appendChild(metroText);
+
+    // 3. Smooth PLOB curves (5 km to 200 km)
+    let path020 = '';
+    let path016 = '';
+    for (let L = 5; L <= 200; L += 1) {
+      const c20 = calcPLOB(L, 0.20).plob;
+      const c16 = calcPLOB(L, 0.16).plob;
+      const cmd = L === 5 ? 'M' : 'L';
+      path020 += `${cmd}${xScale(L).toFixed(2)},${yScale(c20).toFixed(2)} `;
+      path016 += `${cmd}${xScale(L).toFixed(2)},${yScale(c16).toFixed(2)} `;
+    }
+
+    // Ultra-Low-Loss Fiber (0.16 dB/km) - Cyan dashed
+    svg.appendChild(el('path', {
+      d: path016.trim(),
+      fill: 'none',
+      stroke: 'var(--cyan)',
+      'stroke-width': 2.2,
+      'stroke-dasharray': '6,4',
+      'stroke-linecap': 'round'
+    }));
+
+    // Standard SMF-28 (0.20 dB/km) - Google Blue solid
+    svg.appendChild(el('path', {
+      d: path020.trim(),
+      fill: 'none',
+      stroke: 'var(--blue)',
+      'stroke-width': 2.4,
+      'stroke-linecap': 'round'
+    }));
+
+    // 4. Discrete markers at tabulated distances
+    const calloutKms = new Set([10, 50, 100]);
+    const markersG = el('g');
+    panel2Points.forEach(p => {
+      const cx = xScale(p.km);
+      const cy16 = yScale(p.plob_016);
+      const cy20 = yScale(p.plob_020);
+      const isCallout = calloutKms.has(p.km);
+
+      markersG.appendChild(el('circle', {
+        cx: cx, cy: cy16,
+        r: isCallout ? 3.2 : 2.2,
+        fill: 'var(--cyan)',
+        stroke: 'var(--bg)',
+        'stroke-width': 1
+      }));
+
+      markersG.appendChild(el('circle', {
+        cx: cx, cy: cy20,
+        r: isCallout ? 4.3 : 2.5,
+        fill: 'var(--blue)',
+        stroke: 'var(--bg)',
+        'stroke-width': isCallout ? 1.6 : 1
+      }));
+    });
+    svg.appendChild(markersG);
+
+    // 5. Callout annotations for SMF-28 at 10 km, 50 km, 100 km
+    const calloutsG = el('g');
+
+    // 10 km: 1.438 b/mode
+    const p10x = xScale(10);
+    const p10y = yScale(1.438141);
+    const l10y = yScale(0.24);
+    calloutsG.appendChild(el('line', {
+      x1: p10x, y1: p10y + 6,
+      x2: p10x, y2: l10y - 11,
+      stroke: 'var(--blue-text)',
+      'stroke-width': 0.9,
+      opacity: '0.65'
+    }));
+    calloutsG.appendChild(el('text', {
+      x: p10x - 4,
+      y: l10y,
+      'text-anchor': 'start',
+      class: 'callout-text'
+    }, '10 km: 1.44'));
+
+    // 50 km: 0.152 b/mode
+    const p50x = xScale(50);
+    const p50y = yScale(0.152003);
+    const l50x = xScale(46);
+    const l50y = yScale(0.032);
+    calloutsG.appendChild(el('line', {
+      x1: p50x - 2, y1: p50y + 6,
+      x2: l50x - 4, y2: l50y - 10,
+      stroke: 'var(--blue-text)',
+      'stroke-width': 0.9,
+      opacity: '0.65'
+    }));
+    calloutsG.appendChild(el('text', {
+      x: l50x,
+      y: l50y,
+      'text-anchor': 'end',
+      class: 'callout-text'
+    }, '50 km: 0.152'));
+
+    // 100 km: 0.0145 b/mode
+    const p100x = xScale(100);
+    const p100y = yScale(0.014500);
+    const l100x = xScale(96);
+    const l100y = yScale(0.0028);
+    calloutsG.appendChild(el('line', {
+      x1: p100x - 2, y1: p100y + 6,
+      x2: l100x - 4, y2: l100y - 10,
+      stroke: 'var(--blue-text)',
+      'stroke-width': 0.9,
+      opacity: '0.65'
+    }));
+    calloutsG.appendChild(el('text', {
+      x: l100x,
+      y: l100y,
+      'text-anchor': 'end',
+      class: 'callout-text'
+    }, '100 km: 0.0145'));
+
+    svg.appendChild(calloutsG);
+
+    // 6. Integrated direct curve legends beside the two fiber curves
+    const legendG = el('g');
+
+    // Upper curve: Ultra-Low-Loss (0.16 dB/km)
+    const ullLabelX = xScale(isNarrow ? 98 : 112);
+    const ullLabelY = yScale(isNarrow ? 0.28 : 0.18);
+    const ullTargetX = xScale(116);
+    const ullTargetY = yScale(calcPLOB(116, 0.16).plob);
+
+    legendG.appendChild(el('line', {
+      x1: ullLabelX + 12, y1: ullLabelY + 7,
+      x2: ullTargetX, y2: ullTargetY - 5,
+      stroke: 'var(--cyan)',
+      'stroke-width': 1,
+      opacity: '0.65'
+    }));
+    legendG.appendChild(el('line', {
+      x1: ullLabelX, y1: ullLabelY - 3.5,
+      x2: ullLabelX + 16, y2: ullLabelY - 3.5,
+      stroke: 'var(--cyan)',
+      'stroke-width': 2.2,
+      'stroke-dasharray': '5,3'
+    }));
+    legendG.appendChild(el('text', {
+      x: ullLabelX + 21,
+      y: ullLabelY,
+      'text-anchor': 'start',
+      class: 'curve-label',
+      fill: 'var(--cyan-text)'
+    }, isNarrow ? 'ULL Fiber (0.16 dB/km)' : 'Ultra-Low-Loss Fiber (0.16 dB/km)'));
+
+    // Lower curve: Standard SMF-28 (0.20 dB/km)
+    const smfLabelX = xScale(isNarrow ? 82 : 110);
+    const smfLabelY = yScale(0.00032);
+    const smfTargetX = xScale(148);
+    const smfTargetY = yScale(calcPLOB(148, 0.20).plob);
+
+    legendG.appendChild(el('line', {
+      x1: xScale(isNarrow ? 132 : 148), y1: smfLabelY - 12,
+      x2: smfTargetX, y2: smfTargetY + 6,
+      stroke: 'var(--blue)',
+      'stroke-width': 1,
+      opacity: '0.65'
+    }));
+    legendG.appendChild(el('line', {
+      x1: smfLabelX, y1: smfLabelY - 3.5,
+      x2: smfLabelX + 16, y2: smfLabelY - 3.5,
+      stroke: 'var(--blue)',
+      'stroke-width': 2.4
+    }));
+    legendG.appendChild(el('text', {
+      x: smfLabelX + 21,
+      y: smfLabelY,
+      'text-anchor': 'start',
+      class: 'curve-label',
+      fill: 'var(--blue-text)'
+    }, isNarrow ? 'SMF-28 (0.20 dB/km)' : 'Standard SMF-28 (0.20 dB/km)'));
+
+    svg.appendChild(legendG);
+
+    // 7. Interactive hover crosshair & focus dots
+    const hoverLine = el('line', {
+      x1: margin.left, y1: margin.top,
+      x2: margin.left, y2: margin.top + plotH,
+      stroke: 'var(--text-secondary)',
+      'stroke-width': 1,
+      'stroke-dasharray': '3,3',
+      opacity: 0
+    });
+    const dot016 = el('circle', {
+      r: 5, fill: 'var(--cyan)', stroke: 'var(--bg)', 'stroke-width': 1.8, opacity: 0
+    });
+    const dot020 = el('circle', {
+      r: 5, fill: 'var(--blue)', stroke: 'var(--bg)', 'stroke-width': 1.8, opacity: 0
+    });
+    svg.appendChild(hoverLine);
+    svg.appendChild(dot016);
+    svg.appendChild(dot020);
+
+    const overlay = el('rect', {
+      x: margin.left,
+      y: margin.top,
+      width: plotW,
+      height: plotH,
+      fill: 'transparent',
+      style: 'cursor: crosshair;'
+    });
+
+    function onHoverMove(evt) {
+      const rect = wrap.getBoundingClientRect();
+      const mx = evt.clientX - rect.left;
+      const my = evt.clientY - rect.top;
+      let rawKm = ((mx - margin.left) / plotW) * 200;
+      rawKm = Math.max(5, Math.min(200, rawKm));
+
+      // Snap to tabulated distances if within 3 km
+      let km = Math.round(rawKm);
+      for (let i = 0; i < panel2Points.length; i++) {
+        if (Math.abs(rawKm - panel2Points[i].km) <= 3) {
+          km = panel2Points[i].km;
+          break;
+        }
+      }
+
+      const f20 = calcPLOB(km, 0.20);
+      const f16 = calcPLOB(km, 0.16);
+      const cx = xScale(km);
+      const cy20 = yScale(f20.plob);
+      const cy16 = yScale(f16.plob);
+
+      hoverLine.setAttribute('x1', cx);
+      hoverLine.setAttribute('x2', cx);
+      hoverLine.setAttribute('opacity', '0.85');
+      dot020.setAttribute('cx', cx);
+      dot020.setAttribute('cy', cy20);
+      dot020.setAttribute('opacity', '1');
+      dot016.setAttribute('cx', cx);
+      dot016.setAttribute('cy', cy16);
+      dot016.setAttribute('opacity', '1');
+
+      const zone = km <= 50 ? 'Metro Envelope' : 'Long-Haul Span';
+      tooltip.innerHTML =
+        `<div class="tt-title">Fiber Span: ${km} km <span style="font-weight:400;color:var(--text-secondary);">(${zone})</span></div>` +
+        `<div class="tt-section" style="color:var(--blue-text);"><span class="legend-swatch" style="background:var(--blue);"></span>SMF-28 (0.20 dB/km)</div>` +
+        `<div class="tt-row"><span class="tt-key">Attenuation / &eta;</span><span class="tt-val">${f20.loss.toFixed(1)} dB &middot; ${formatEta(f20.eta)}</span></div>` +
+        `<div class="tt-row"><span class="tt-key">PLOB Capacity</span><span class="tt-val">${formatCompact(f20.plob)} b/mode</span></div>` +
+        `<div class="tt-divider"></div>` +
+        `<div class="tt-section" style="color:var(--cyan-text);"><span class="legend-swatch" style="background:var(--cyan);"></span>Ultra-Low-Loss (0.16 dB/km)</div>` +
+        `<div class="tt-row"><span class="tt-key">Attenuation / &eta;</span><span class="tt-val">${f16.loss.toFixed(1)} dB &middot; ${formatEta(f16.eta)}</span></div>` +
+        `<div class="tt-row"><span class="tt-key">PLOB Capacity</span><span class="tt-val">${formatCompact(f16.plob)} b/mode</span></div>`;
+
+      tooltip.style.display = 'block';
+      positionTooltip(tooltip, wrap, cx, Math.min(cy16, cy20));
+    }
+
+    overlay.addEventListener('mousemove', onHoverMove);
+    overlay.addEventListener('mouseenter', onHoverMove);
+    overlay.addEventListener('mouseleave', function () {
+      hoverLine.setAttribute('opacity', '0');
+      dot020.setAttribute('opacity', '0');
+      dot016.setAttribute('opacity', '0');
+      tooltip.style.display = 'none';
+    });
+
+    svg.appendChild(overlay);
+  }
+
+  function positionTooltip(tooltip, container, x, y) {
+    const cw = container.clientWidth;
+    const ch = container.clientHeight;
+    const tw = tooltip.offsetWidth || 210;
+    const th = tooltip.offsetHeight || 100;
+
+    let left = x + 14;
+    if (left + tw > cw - 4) {
+      left = x - tw - 14;
+    }
+    if (left < 4) left = 4;
+
+    let top = y - th / 2;
+    if (top < 4) top = 4;
+    if (top + th > ch - 4) top = Math.max(4, ch - th - 4);
+
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+
+  function renderAll() {
+    renderPanel1();
+    renderPanel2();
+  }
+
+  renderAll();
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(function () {
+      renderAll();
+    });
+    ro.observe(document.getElementById('viz-card'));
+  } else {
+    window.addEventListener('resize', renderAll);
+  }
+})();
+</script>
+
+<div class="ksc-foot">Source graphic retained from the paper and augmented (KSCCN frame, numbering, standalone styling). Paper: Mamun, S.M. (2026) <i>The Topology of Emergent Cybersecurity Domains</i>. KSCCN. Interactive figures and data: <a href="https://github.com/drmuntasir/ksccn-cyber-domain-topology">github.com/drmuntasir/ksccn-cyber-domain-topology</a> · CC BY 4.0</div></body></html>

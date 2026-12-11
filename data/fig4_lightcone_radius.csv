@@ -1,0 +1,7 @@
+regime,delta_t,one_way_radius_m,two_way_radius_m
+White Rabbit fiber (16 km),0.52 ns,0.155,0.077
+White Rabbit fiber (950 km),2.0 ns,0.6,0.3
+CSAC-SA65 holdover (1 h),54 ns,16.189,8.094
+5G GNSS sync target,100 ns,29.979,14.99
+CSAC-SA65 holdover (24 h),1.0 us,299.792,149.896
+Standard WAN NTP,10 ms,2997925,1498962

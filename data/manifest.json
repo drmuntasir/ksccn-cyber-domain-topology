@@ -1,0 +1,101 @@
+{
+ "paper_doi": "10.5281/zenodo.25102143",
+ "files": {
+  "bgp_routing_security.csv": {
+   "sha256": "97e616624a7b168776aafbb5be829f4a1e355e381720e3f03adbca658a10cba3",
+   "bytes": 547,
+   "rows": 10,
+   "description": "Section 3.1 and Table 2"
+  },
+  "fig1_strata_indicators.csv": {
+   "sha256": "87fd29fd02d9bbcf949751cd5248392ce860668804beaf38233cfa5fed690a1d",
+   "bytes": 1194,
+   "rows": 15,
+   "description": "Figure 1"
+  },
+  "fig2_ip_geolocation_failure.csv": {
+   "sha256": "73633dabd9b451643fc9fe6acb3e2ab760cbe26dc13a07d73b99d020d1171d54",
+   "bytes": 841,
+   "rows": 9,
+   "description": "Figure 2 (all three panels)"
+  },
+  "fig3_gnss_spoofing.csv": {
+   "sha256": "100151dc3b82e721d06a27b6b64c5c80870f0d0606db6b2f49c94382a28609ee",
+   "bytes": 503,
+   "rows": 7,
+   "description": "Figure 3 panel B"
+  },
+  "fig3_pnt_holdover_points.csv": {
+   "sha256": "c7545379e58e02261ca931c706784884c820181e1b94d57db2cd852d8e833cd0",
+   "bytes": 458,
+   "rows": 7,
+   "description": "Figure 3 panel A"
+  },
+  "fig4_lightcone_radius.csv": {
+   "sha256": "5f846f3cff42e663fd00d042e7194c4d3c15a8bf8d7f7acbab6628f687f745f6",
+   "bytes": 318,
+   "rows": 6,
+   "description": "Figure 4 panel A; radius = c * delta_t"
+  },
+  "fig4_plob_capacity_curve.csv": {
+   "sha256": "06428819394be16dce21043bdb06e9aa551f99f8c6b5e280503df258a15fa36a",
+   "bytes": 4507,
+   "rows": 200,
+   "description": "Figure 4 panel B; computed from Equation (3)"
+  },
+  "fig5_sheaf_diagnostics.csv": {
+   "sha256": "e5904af6ade05eb954263c5e75af412cf32b18cf4e3c10ce7a0459ee6592597a",
+   "bytes": 622,
+   "rows": 11,
+   "description": "Figure 5; worked model of Section 6.2"
+  },
+  "fig6_state_continuity_latency.csv": {
+   "sha256": "877d30f9214477646eda63ed7bd60db223ae28307f24a788b196d8d51f409abc",
+   "bytes": 305,
+   "rows": 4,
+   "description": "Figure 6 panel C"
+  },
+  "fig8_artifact_sizes.csv": {
+   "sha256": "83c95bbfce9d6f26414d9b10c7fa79fe609a8d2423a38d1298e1ba98bfe2da70",
+   "bytes": 439,
+   "rows": 10,
+   "description": "Figure 8 panel A; Table 4"
+  },
+  "fig8_corridor_npv.csv": {
+   "sha256": "dc83dd021d6172437b8a30e22365188d31be9dbfdd40c09fa182f441470ac1c7",
+   "bytes": 394,
+   "rows": 7,
+   "description": "Figure 8 panel B; illustrative parametric model, 8% discount rate, 10-node 50 km corridor (modelled, not observed)"
+  },
+  "fig9_legal_milestones.csv": {
+   "sha256": "561406007399ecefd12943508336326bf11921a54e742408ec7540f8ef92b84b",
+   "bytes": 867,
+   "rows": 11,
+   "description": "Figure 9 panel A"
+  },
+  "table1_definitional_paradigms.csv": {
+   "sha256": "9c8799b68ca44cb078812d15b122ef7f21a856e272994b60c0159181ab8f2d22",
+   "bytes": 4103,
+   "rows": 6,
+   "description": "Table 1: six definitional paradigms of the cyber domain"
+  },
+  "table2_emergent_subdomains.csv": {
+   "sha256": "f284abae43089df47d2f67df3f67ba1f6e37b747c0b5767714e385abb6d7d2cd",
+   "bytes": 2123,
+   "rows": 4,
+   "description": "Table 2: emergent sub-domains, maturity as of Dec 2026"
+  },
+  "table3_pnt_verification_regimes.csv": {
+   "sha256": "165088a05fd2f70bce42474ec70e61b7d47122b32ab8d6a792f7a3b1f589be66",
+   "bytes": 2401,
+   "rows": 6,
+   "description": "Table 3: PNT and verification regimes"
+  },
+  "table4_crypto_zk_primitives.csv": {
+   "sha256": "35ca005018e73b1bb847760d31d842e7f59ed9fea2777212c82d9a1437fc1bfe",
+   "bytes": 1656,
+   "rows": 6,
+   "description": "Table 4: cryptographic and zero-knowledge primitives"
+  }
+ }
+}

@@ -1,0 +1,8 @@
+regime,holdover_hours,one_way_radius_m,basis
+"Standalone CSAC, Allan-deviation bound",1,16.2,sigma_y 1.5e-11
+Standalone CSAC reaches 1 us,2,299.8,1 us in 2-4 h (lower)
+Standalone CSAC reaches 1 us,4,299.8,1 us in 2-4 h (upper)
+GPSDO-disciplined CSAC (linearised 1 us/24 h),1,12.5,~41.7 ns/hr
+GPSDO-disciplined CSAC (linearised 1 us/24 h),24,299.8,1 us/24 h
+5G alignment target (reference),,30.0,+/-100 ns
+White Rabbit 950 km (reference),,0.6,+/-2 ns

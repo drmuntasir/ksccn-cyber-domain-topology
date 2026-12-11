@@ -1,0 +1,11 @@
+artifact,bytes,group
+Ed25519 signature,64,classical
+Groth16 zk-SNARK proof,192,classical
+PLONK zk-SNARK proof,576,classical
+ML-KEM-768 ciphertext (FIPS 203),1088,PQC
+ML-KEM-1024 ciphertext (CNSA 2.0),1568,PQC
+ML-DSA-65 signature (FIPS 204),3309,PQC
+ML-DSA-87 signature (CNSA 2.0),4627,PQC
+SLH-DSA-128s signature (FIPS 205),7856,PQC
+Raw zk-STARK proof (benchmark),42000,PQ transparent
+SLH-DSA-256f signature (FIPS 205),49856,PQC

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use these figures or data, please cite the paper."
+title: "The Topology of Emergent Cybersecurity Domains: interactive figures and open data"
+authors:
+  - family-names: Mamun
+    given-names: Syed Muntasir
+    orcid: "https://orcid.org/0000-0001-6845-2853"
+license: CC-BY-4.0
+date-released: 2026-12-12
+repository-code: "https://github.com/drmuntasir/ksccn-cyber-domain-topology"
+url: "https://drmuntasir.github.io/ksccn-cyber-domain-topology/"
+doi: 10.5281/zenodo.25102143
+preferred-citation:
+  type: article
+  title: "The Topology of Emergent Cybersecurity Domains: Definitional Paradigms, Spacetime Mathematical Foundations, and Geo-Temporal Security Architectures"
+  authors:
+    - family-names: Mamun
+      given-names: Syed Muntasir
+      orcid: "https://orcid.org/0000-0001-6845-2853"
+  journal: KSCCN
+  publisher:
+    name: KSCCN
+  year: 2026
+  month: 12
+  doi: 10.5281/zenodo.25102143
+  license: CC-BY-4.0

@@ -1,0 +1,12 @@
+scenario,stalk_dim_d,lambda_gap_or_lambda2,dim_H0,note
+Full three-stratum cover (GNSS+WR+QPV),4,5.6411,4,healthy
+GNSS jammed (WR+QPV),4,2.6411,4,resilient
+GNSS+QPV denied (WR fiber only),4,2.0,4,resilient
+Partitioned (fiber cuts isolate 2 nodes),4,4.0,8,gap of sub-component only
+"GNSS spoofed, 1.0 rad on one link",4,0.1356,2,97.6% drop
+"GNSS spoofed, 0.2 rad on one link",4,0.0059,2,99.9% drop
+Full three-stratum cover,1,5.6411,1,scalar lambda_2
+GNSS jammed,1,2.6411,1,scalar lambda_2
+GNSS+QPV denied,1,2.0,1,scalar lambda_2
+Plus one fiber cut,1,1.3142,1,scalar lambda_2
+Disconnected,1,0.0,3,scalar lambda_2

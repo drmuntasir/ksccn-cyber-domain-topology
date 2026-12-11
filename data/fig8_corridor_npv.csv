@@ -1,0 +1,8 @@
+scenario,npv_5yr_usd_million,payback_years,capex_usd_million
+B1 dark-fiber IRU (high volume),4.3,0.66,0.85
+B2 greenfield fiber 20k/km (high),3.6,1.2,1.55
+B1 IRU + metro QPV core (high),3.46,1.18,1.45
+B1 dark-fiber IRU (base case),2.3,1.08,0.85
+B2 greenfield fiber 20k/km (base),1.6,1.96,1.55
+B1 IRU + metro QPV core (base),1.46,1.99,1.45
+B1 dark-fiber IRU (conservative),0.91,1.93,0.85

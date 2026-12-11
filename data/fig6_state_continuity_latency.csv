@@ -1,0 +1,5 @@
+mechanism,operation,low_ms,high_ms,other
+Intel SGX NV monotonic counter,increment,80,250,wear-out after 1.05 million writes
+Intel SGX NV monotonic counter,read,60,140,
+ROTE,LAN update,1,2,n >= f + 2u + 1 assisting TEEs
+Narrator,update (5-node LAN),3,8,"6,000 updates/s; 30x ROTE, 70x TPM throughput"

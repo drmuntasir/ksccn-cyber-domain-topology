@@ -1,0 +1,974 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KSCCN Figure 2: IP Geolocation Fails Across the Global South and Mobile Networks, Fueling a $265B False-Decline Tax</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --text-primary: #1B1C1D;
+    --text-secondary: #575B5F;
+    --line: #C4C7C5;
+    --gridline: #E8EAED;
+    --divider: #E0E3E7;
+    --row-hover: rgba(27, 28, 29, 0.03);
+
+    --focal-red: #D93025;
+    --focal-red-tint: rgba(217, 48, 37, 0.24);
+    --focal-red-text: #C5221F;
+    --focal-red-badge-bg: rgba(217, 48, 37, 0.09);
+    --focal-red-badge-border: rgba(217, 48, 37, 0.28);
+
+    --focal-blue: #1A73E8;
+    --focal-blue-muted: #5B9BF0;
+    --focal-blue-text: #1967D2;
+    --focal-blue-badge-bg: rgba(26, 115, 232, 0.09);
+    --focal-blue-badge-border: rgba(26, 115, 232, 0.28);
+
+    --bench-dark: #80868B;
+    --bench-tint: #D5D8DC;
+    --bench-solid: #9AA0A6;
+    --bench-text: #575B5F;
+
+    --ref-line: #575B5F;
+    --tooltip-bg: #1B1C1D;
+    --tooltip-text: #FFFFFF;
+    --tooltip-sub: #D2D6DA;
+    --link-color: #1A73E8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141414;
+      --text-primary: #FFFFFF;
+      --text-secondary: #A2A9B0;
+      --line: #4A5050;
+      --gridline: #262A2B;
+      --divider: #2E3234;
+      --row-hover: rgba(255, 255, 255, 0.04);
+
+      --focal-red: #D93025;
+      --focal-red-tint: rgba(217, 48, 37, 0.34);
+      --focal-red-text: #F28B82;
+      --focal-red-badge-bg: rgba(217, 48, 37, 0.18);
+      --focal-red-badge-border: rgba(242, 139, 130, 0.38);
+
+      --focal-blue: #1A73E8;
+      --focal-blue-muted: rgba(26, 115, 232, 0.68);
+      --focal-blue-text: #8AB4F8;
+      --focal-blue-badge-bg: rgba(26, 115, 232, 0.18);
+      --focal-blue-badge-border: rgba(138, 180, 248, 0.38);
+
+      --bench-dark: #8C939A;
+      --bench-tint: #383D40;
+      --bench-solid: #6C737A;
+      --bench-text: #A2A9B0;
+
+      --ref-line: #A2A9B0;
+      --tooltip-bg: #26292B;
+      --tooltip-text: #FFFFFF;
+      --tooltip-sub: #C4C7C5;
+      --link-color: #8AB4F8;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #141414;
+    --text-primary: #FFFFFF;
+    --text-secondary: #A2A9B0;
+    --line: #4A5050;
+    --gridline: #262A2B;
+    --divider: #2E3234;
+    --row-hover: rgba(255, 255, 255, 0.04);
+
+    --focal-red: #D93025;
+    --focal-red-tint: rgba(217, 48, 37, 0.34);
+    --focal-red-text: #F28B82;
+    --focal-red-badge-bg: rgba(217, 48, 37, 0.18);
+    --focal-red-badge-border: rgba(242, 139, 130, 0.38);
+
+    --focal-blue: #1A73E8;
+    --focal-blue-muted: rgba(26, 115, 232, 0.68);
+    --focal-blue-text: #8AB4F8;
+    --focal-blue-badge-bg: rgba(26, 115, 232, 0.18);
+    --focal-blue-badge-border: rgba(138, 180, 248, 0.38);
+
+    --bench-dark: #8C939A;
+    --bench-tint: #383D40;
+    --bench-solid: #6C737A;
+    --bench-text: #A2A9B0;
+
+    --ref-line: #A2A9B0;
+    --tooltip-bg: #26292B;
+    --tooltip-text: #FFFFFF;
+    --tooltip-sub: #C4C7C5;
+    --link-color: #8AB4F8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    padding: 4px 0;
+  }
+
+  .card {
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 8px 16px 12px 16px;
+    background: var(--bg);
+  }
+
+  .visual-title {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+  }
+
+  .visual-title b {
+    font-weight: 700;
+  }
+
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--divider);
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .legend-swatch-range {
+    display: inline-flex;
+    align-items: center;
+    width: 28px;
+    height: 10px;
+    position: relative;
+  }
+
+  .legend-swatch-range .base {
+    width: 16px;
+    height: 10px;
+    background: var(--focal-red-tint);
+    border-radius: 2px 0 0 2px;
+  }
+
+  .legend-swatch-range .span {
+    width: 12px;
+    height: 10px;
+    background: var(--focal-red);
+    border-left: 1.5px solid var(--focal-red);
+    border-right: 1.5px solid var(--focal-red);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .legend-swatch-solid {
+    width: 14px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .panels-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .panel {
+    padding: 14px 0 16px 0;
+  }
+
+  .panel:first-child {
+    padding-top: 2px;
+  }
+
+  .panel + .panel {
+    border-top: 1px solid var(--divider);
+  }
+
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-bottom: 10px;
+  }
+
+  .panel-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+  }
+
+  .panel-unit {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-secondary);
+  }
+
+  .chart-slot {
+    width: 100%;
+    position: relative;
+  }
+
+  .chart-slot svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .bar-row-hit {
+    cursor: pointer;
+    fill: transparent;
+  }
+
+  .bar-row-hit:hover {
+    fill: var(--row-hover);
+  }
+
+  .caption {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--divider);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  .caption b {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .sources {
+    margin-top: 8px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .sources a {
+    color: var(--link-color);
+    text-decoration: none;
+  }
+
+  .sources a:hover {
+    text-decoration: underline;
+  }
+
+  .tooltip {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    max-width: 290px;
+    background: var(--tooltip-bg);
+    color: var(--tooltip-text);
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.45;
+    opacity: 0;
+    visibility: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  }
+
+  .tooltip.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .tooltip-header {
+    font-weight: 600;
+    font-size: 12.5px;
+    margin-bottom: 3px;
+    color: var(--tooltip-text);
+  }
+
+  .tooltip-metric {
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+
+  .tooltip-desc {
+    color: var(--tooltip-sub);
+    font-size: 11.5px;
+  }
+
+  @media (max-width: 520px) {
+    .card {
+      padding: 6px 10px 10px 10px;
+    }
+    .visual-title {
+      font-size: 17px;
+    }
+    .panel-title {
+      font-size: 12px;
+    }
+    .panel-unit {
+      font-size: 11px;
+    }
+  }
+</style>
+<style>.ksc-bar{font-family:Inter,"Google Sans",Arial,sans-serif;max-width:900px;margin:0 auto;padding:10px 4px 6px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #D59C37}
+.ksc-bar b{color:#173452;letter-spacing:.12em;font-size:13px}.ksc-bar span{color:#007E87;font-size:12px;font-style:italic}
+.ksc-foot{font-family:Inter,"Google Sans",Arial,sans-serif;max-width:900px;margin:6px auto 14px;padding-top:6px;border-top:1px solid #C5D8E2;color:#546879;font-size:11px}
+.ksc-foot a{color:#007E87}</style></head>
+<body style="overflow: hidden;"><div class="ksc-bar"><b>KSCCN · FIGURE 2</b><span>Topology of Emergent Cybersecurity Domains</span></div>
+<div class="card">
+  <h1 class="visual-title">IP Geolocation Fails Across the <b>Global South and Mobile Networks</b>, Fueling a $265B False-Decline Tax</h1>
+
+  <div class="legend-bar" aria-label="Chart legend">
+    <div class="legend-item">
+      <span class="legend-swatch-range" aria-hidden="true"><span class="base"></span><span class="span"></span></span>
+      <span>Min–max range across providers / studies</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-swatch-solid" style="background: var(--focal-red);" aria-hidden="true"></span>
+      <span>Failure / CGNAT degradation</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-swatch-solid" style="background: var(--focal-blue);" aria-hidden="true"></span>
+      <span>False-decline losses</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-swatch-solid" style="background: var(--bench-solid);" aria-hidden="true"></span>
+      <span>Benchmark / direct fraud</span>
+    </div>
+  </div>
+
+  <div class="panels-container">
+    <section class="panel" aria-label="Panel 1: IP Geolocation Failure Rates">
+      <div class="panel-header">
+        <div class="panel-title">1. Geographic &amp; Mobile Failure Rates</div>
+        <div class="panel-unit">Share of lookups exceeding 100 km error (%, May 2026 study)</div>
+      </div>
+      <div id="chart-panel-1" class="chart-slot"><svg viewBox="0 0 768 182" width="768" height="182" role="img" aria-label="Horizontal range bar chart of IP geolocation failure rates exceeding 100 km across regions and mobile prefixes"><g class="grid-group"><line x1="216" y1="20" x2="216" y2="158" stroke="var(--line)" stroke-width="1.2"></line><text x="216" y="174" text-anchor="start" fill="var(--text-secondary)" font-size="11" font-weight="400">0%</text><line x1="331" y1="20" x2="331" y2="158" stroke="var(--gridline)" stroke-width="1"></line><text x="331" y="174" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="400">20%</text><line x1="446" y1="20" x2="446" y2="158" stroke="var(--gridline)" stroke-width="1"></line><text x="446" y="174" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="400">40%</text><line x1="561" y1="20" x2="561" y2="158" stroke="var(--gridline)" stroke-width="1"></line><text x="561" y="174" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="400">60%</text><line x1="676" y1="20" x2="676" y2="158" stroke="var(--gridline)" stroke-width="1"></line><text x="676" y="174" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="400">80%</text></g><g class="ref-line-group"><line x1="503.5" y1="18" x2="503.5" y2="158" stroke="var(--ref-line)" stroke-width="1.2" stroke-dasharray="4,3"></line><text x="503.5" y="13" text-anchor="middle" fill="var(--text-secondary)" font-size="10.5" font-weight="600">50% failure rate</text></g><g class="bar-row"><rect x="0" y="22" width="768" height="34" rx="4" class="bar-row-hit"></rect><text x="204" y="43" text-anchor="end" fill="var(--text-primary)" font-size="12.5" font-weight="600" pointer-events="none">Africa (4 providers)</text><rect x="216" y="30" width="379.5" height="18" fill="var(--focal-red-tint)" pointer-events="none"></rect><rect x="595.5" y="30" width="34.5" height="18" fill="var(--focal-red)" pointer-events="none"></rect><line x1="595.5" y1="27.5" x2="595.5" y2="50.5" stroke="var(--focal-red)" stroke-width="1.8" pointer-events="none"></line><line x1="630" y1="27.5" x2="630" y2="50.5" stroke="var(--focal-red)" stroke-width="1.8" pointer-events="none"></line><text x="639" y="43.5" text-anchor="start" fill="var(--focal-red-text)" font-size="12.5" font-weight="700" pointer-events="none">66–72%</text></g><g class="bar-row"><rect x="0" y="56" width="768" height="34" rx="4" class="bar-row-hit"></rect><text x="204" y="77" text-anchor="end" fill="var(--text-primary)" font-size="12.5" font-weight="600" pointer-events="none">Asia (4 providers)</text><rect x="216" y="64" width="304.75" height="18" fill="var(--focal-red-tint)" pointer-events="none"></rect><rect x="520.75" y="64" width="46" height="18" fill="var(--focal-red)" pointer-events="none"></rect><line x1="520.75" y1="61.5" x2="520.75" y2="84.5" stroke="var(--focal-red)" stroke-width="1.8" pointer-events="none"></line><line x1="566.75" y1="61.5" x2="566.75" y2="84.5" stroke="var(--focal-red)" stroke-width="1.8" pointer-events="none"></line><text x="575.75" y="77.5" text-anchor="start" fill="var(--focal-red-text)" font-size="12.5" font-weight="700" pointer-events="none">53–61%</text></g><g class="bar-row"><rect x="0" y="90" width="768" height="34" rx="4" class="bar-row-hit"></rect><text x="204" y="105" text-anchor="end" fill="var(--text-primary)" font-size="12.5" font-weight="600" pointer-events="none">Global Mobile Prefixes</text><text x="204" y="118" text-anchor="end" fill="var(--text-secondary)" font-size="10.5" font-weight="400" pointer-events="none">&gt;100 km geographic span</text><rect x="216" y="98" width="402.5" height="18" rx="2" fill="var(--focal-red)" pointer-events="none"></rect><text x="627.5" y="111.5" text-anchor="start" fill="var(--focal-red-text)" font-size="12.5" font-weight="700" pointer-events="none">70%</text></g><g class="bar-row"><rect x="0" y="124" width="768" height="34" rx="4" class="bar-row-hit"></rect><text x="204" y="145" text-anchor="end" fill="var(--text-secondary)" font-size="12.5" font-weight="500" pointer-events="none">Europe (4 providers)</text><rect x="216" y="132" width="51.75" height="18" fill="var(--bench-tint)" pointer-events="none"></rect><rect x="267.75" y="132" width="63.25" height="18" fill="var(--bench-dark)" pointer-events="none"></rect><line x1="267.75" y1="129.5" x2="267.75" y2="152.5" stroke="var(--bench-dark)" stroke-width="1.8" pointer-events="none"></line><line x1="331" y1="129.5" x2="331" y2="152.5" stroke="var(--bench-dark)" stroke-width="1.8" pointer-events="none"></line><text x="340" y="145.5" text-anchor="start" fill="var(--bench-text)" font-size="12.5" font-weight="700" pointer-events="none">9–20%</text></g></svg></div>
+    </section>
+
+    <section class="panel" aria-label="Panel 2: Median Error Distance">
+      <div class="panel-header">
+        <div class="panel-title">2. Mobile CGNAT vs. Fixed Broadband Error</div>
+        <div class="panel-unit">Median geolocation error distance (km, 2026 GPS ground-truth)</div>
+      </div>
+      <div id="chart-panel-2" class="chart-slot"><svg viewBox="0 0 768 98" width="768" height="98" role="img" aria-label="Horizontal range bar chart comparing mobile CGNAT median error of 179 to 207 km against fixed broadband median error of 3 to 16 km"><g class="grid-group"><line x1="216" y1="4" x2="216" y2="74" stroke="var(--line)" stroke-width="1.2"></line><text x="216" y="90" text-anchor="start" fill="var(--text-secondary)" font-size="11" font-weight="400">0 km</text><line x1="316" y1="4" x2="316" y2="74" stroke="var(--gridline)" stroke-width="1"></line><text x="316" y="90" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="400">50 km</text><line x1="416" y1="4" x2="416" y2="74" stroke="var(--gridline)" stroke-width="1"></line><text x="416" y="90" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="400">100 km</text><line x1="516" y1="4" x2="516" y2="74" stroke="var(--gridline)" stroke-width="1"></line><text x="516" y="90" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="400">150 km</text><line x1="616" y1="4" x2="616" y2="74" stroke="var(--gridline)" stroke-width="1"></line><text x="616" y="90" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="400">200 km</text></g><g class="bar-row"><rect x="0" y="6" width="768" height="34" rx="4" class="bar-row-hit"></rect><text x="204" y="27" text-anchor="end" fill="var(--text-primary)" font-size="12.5" font-weight="600" pointer-events="none">Mobile Networks (CGNAT)</text><rect x="216" y="14" width="358" height="18" fill="var(--focal-red-tint)" pointer-events="none"></rect><rect x="574" y="14" width="56" height="18" fill="var(--focal-red)" pointer-events="none"></rect><line x1="574" y1="11.5" x2="574" y2="34.5" stroke="var(--focal-red)" stroke-width="1.8" pointer-events="none"></line><line x1="630" y1="11.5" x2="630" y2="34.5" stroke="var(--focal-red)" stroke-width="1.8" pointer-events="none"></line><text x="639" y="27.5" text-anchor="start" fill="var(--focal-red-text)" font-size="12.5" font-weight="700" pointer-events="none">179–207 km</text></g><g class="bar-row"><rect x="0" y="40" width="768" height="34" rx="4" class="bar-row-hit"></rect><text x="204" y="61" text-anchor="end" fill="var(--text-secondary)" font-size="12.5" font-weight="500" pointer-events="none">Fixed Broadband</text><rect x="216" y="48" width="6" height="18" fill="var(--bench-tint)" pointer-events="none"></rect><rect x="222" y="48" width="26" height="18" fill="var(--bench-dark)" pointer-events="none"></rect><line x1="222" y1="45.5" x2="222" y2="68.5" stroke="var(--bench-dark)" stroke-width="1.8" pointer-events="none"></line><line x1="248" y1="45.5" x2="248" y2="68.5" stroke="var(--bench-dark)" stroke-width="1.8" pointer-events="none"></line><text x="257" y="61.5" text-anchor="start" fill="var(--bench-text)" font-size="12.5" font-weight="700" pointer-events="none">3–16 km</text></g><g class="callout-group" pointer-events="none"><line x1="486" y1="57" x2="602" y2="57" stroke="var(--focal-red-badge-border)" stroke-width="1.2" stroke-dasharray="3,2"></line><line x1="602" y1="57" x2="602" y2="35" stroke="var(--focal-red-badge-border)" stroke-width="1.2" stroke-dasharray="3,2"></line><rect x="368" y="46" width="114" height="22" rx="11" fill="var(--focal-red-badge-bg)" stroke="var(--focal-red-badge-border)" stroke-width="1"></rect><text x="425" y="61" text-anchor="middle" fill="var(--focal-red-text)" font-size="11" font-weight="700">&gt;10× degradation</text></g></svg></div>
+    </section>
+
+    <section class="panel" aria-label="Panel 3: Global Annual Economic Cost">
+      <div class="panel-header">
+        <div class="panel-title">3. Macroeconomic Cost: False Declines vs. Direct Fraud</div>
+        <div class="panel-unit">Global annual e-commerce losses (USD billions, 2026–2027 est.)</div>
+      </div>
+      <div id="chart-panel-3" class="chart-slot"><svg viewBox="0 0 768 132" width="768" height="132" role="img" aria-label="Horizontal bar chart comparing global e-commerce false decline losses of 265 billion dollars in 2027 and 231 billion dollars in 2026 against 43.6 billion dollars in direct e-commerce fraud"><g class="grid-group"><line x1="216" y1="4" x2="216" y2="108" stroke="var(--line)" stroke-width="1.2"></line><text x="216" y="124" text-anchor="start" fill="var(--text-secondary)" font-size="11" font-weight="400">$0B</text><line x1="292.66666666666663" y1="4" x2="292.66666666666663" y2="108" stroke="var(--gridline)" stroke-width="1"></line><text x="292.66666666666663" y="124" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="400">$50B</text><line x1="369.3333333333333" y1="4" x2="369.3333333333333" y2="108" stroke="var(--gridline)" stroke-width="1"></line><text x="369.3333333333333" y="124" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="400">$100B</text><line x1="446" y1="4" x2="446" y2="108" stroke="var(--gridline)" stroke-width="1"></line><text x="446" y="124" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="400">$150B</text><line x1="522.6666666666666" y1="4" x2="522.6666666666666" y2="108" stroke="var(--gridline)" stroke-width="1"></line><text x="522.6666666666666" y="124" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="400">$200B</text><line x1="599.3333333333334" y1="4" x2="599.3333333333334" y2="108" stroke="var(--gridline)" stroke-width="1"></line><text x="599.3333333333334" y="124" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="400">$250B</text><line x1="676" y1="4" x2="676" y2="108" stroke="var(--gridline)" stroke-width="1"></line><text x="676" y="124" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="400">$300B</text></g><g class="bar-row"><rect x="0" y="6" width="768" height="34" rx="4" class="bar-row-hit"></rect><text x="204" y="27" text-anchor="end" fill="var(--text-primary)" font-size="12.5" font-weight="600" pointer-events="none">Global False Declines (2027 est.)</text><rect x="216" y="14" width="406.33333333333326" height="18" rx="2" fill="var(--focal-blue)" pointer-events="none"></rect><text x="631.3333333333333" y="27.5" text-anchor="start" fill="var(--focal-blue-text)" font-size="12.5" font-weight="700" pointer-events="none">$265B</text></g><g class="bar-row"><rect x="0" y="40" width="768" height="34" rx="4" class="bar-row-hit"></rect><text x="204" y="61" text-anchor="end" fill="var(--text-primary)" font-size="12.5" font-weight="600" pointer-events="none">Global False Declines (2026 est.)</text><rect x="216" y="48" width="354.20000000000005" height="18" rx="2" fill="var(--focal-blue-muted)" pointer-events="none"></rect><text x="579.2" y="61.5" text-anchor="start" fill="var(--focal-blue-text)" font-size="12.5" font-weight="700" pointer-events="none">$231B</text></g><g class="bar-row"><rect x="0" y="74" width="768" height="34" rx="4" class="bar-row-hit"></rect><text x="204" y="95" text-anchor="end" fill="var(--text-secondary)" font-size="12.5" font-weight="500" pointer-events="none">Direct E-Commerce Fraud (2027 est.)</text><rect x="216" y="82" width="66.85333333333335" height="18" rx="2" fill="var(--bench-solid)" pointer-events="none"></rect><text x="291.85333333333335" y="95.5" text-anchor="start" fill="var(--bench-text)" font-size="12.5" font-weight="700" pointer-events="none">$43.6B</text></g><g class="callout-group" pointer-events="none"><line x1="512.5933333333332" y1="91" x2="622.3333333333333" y2="91" stroke="var(--focal-blue-badge-border)" stroke-width="1.2" stroke-dasharray="3,2"></line><line x1="622.3333333333333" y1="91" x2="622.3333333333333" y2="35" stroke="var(--focal-blue-badge-border)" stroke-width="1.2" stroke-dasharray="3,2"></line><rect x="396.5933333333333" y="80" width="112" height="22" rx="11" fill="var(--focal-blue-badge-bg)" stroke="var(--focal-blue-badge-border)" stroke-width="1"></rect><text x="452.5933333333333" y="95" text-anchor="middle" fill="var(--focal-blue-text)" font-size="11" font-weight="700">6.1× direct fraud</text></g></svg></div>
+    </section>
+  </div>
+
+  <p class="caption">
+    Empirical audits demonstrate why IP addresses cannot serve as verifiable geospatial security anchors. <b>Top:</b> Commercial IP geolocation failure rates exceeding 100 km across four providers reach 66–72% in Africa and 53–61% in Asia versus 9–20% in Europe, while 70% of mobile prefixes globally span over 100 km. <b>Middle:</b> Independent GPS ground-truth studies show mobile CGNAT median errors (179–207 km) are more than 10x worse than fixed broadband (3–16 km). <b>Bottom:</b> Industry estimates indicate global e-commerce false declines ($231B in 2026, projected $265B in 2027) dwarf projected direct e-commerce merchant fraud ($43.6B in 2027) by more than sixfold.
+  </p>
+
+  <p class="sources">
+    Data sources:
+    <a href="https://arxiv.org/html/2605.21937v1" target="_blank" rel="noopener noreferrer">Nabi et al. (arXiv, May 2026)</a>;
+    <a href="https://greip.io/blog/IP-Geolocation-in-Your-App-7-Places-It-Changes-a-Decision-32" target="_blank" rel="noopener noreferrer">Greip</a>;
+    <a href="https://geoiphub.com/blog/how-accurate-is-ip-geolocation" target="_blank" rel="noopener noreferrer">GeoIPHub</a>;
+    <a href="https://ecommercegermany.com/blog/false-decline-ecommerce/" target="_blank" rel="noopener noreferrer">E-commerce Germany</a>;
+    <a href="https://www.vtex.com/en-us/news/false-declines-e-commerce-s-hidden-cost" target="_blank" rel="noopener noreferrer">VTEX</a>;
+    <a href="https://www.visaacceptance.com/content/dam/documents/en/ecommerce-fraud-trends-merchants-adapt.pdf" target="_blank" rel="noopener noreferrer">Visa Acceptance / Datos Insights</a>.
+  </p>
+</div>
+
+<div id="tooltip" class="tooltip" role="tooltip" style="left: 491px; top: 341px;">
+  <div class="tooltip-header" id="tt-header">Europe (4 providers)</div>
+  <div class="tooltip-metric" id="tt-metric" style="color: rgb(210, 214, 218);">9–20% failure rate (&gt;100 km)</div>
+  <div class="tooltip-desc" id="tt-desc">Global North benchmark across the same four providers. Finer BGP prefix granularity keeps &gt;100 km error rates well below the 25% mark.</div>
+</div>
+
+<script>
+(function() {
+  // Listen for host theme messages
+  window.addEventListener('message', function(event) {
+    if (event.data && (event.data.theme === 'light' || event.data.theme === 'dark')) {
+      document.documentElement.setAttribute('data-theme', event.data.theme);
+    }
+  });
+
+  const panel1Data = [
+    {
+      label: 'Africa (4 providers)',
+      sublabel: null,
+      min: 66,
+      max: 72,
+      display: '66–72%',
+      focal: 'red',
+      isRange: true,
+      tooltipMetric: '66–72% failure rate (>100 km)',
+      tooltipDesc: 'Measured across four commercial geolocation providers (May 2026). Driven by coarse BGP prefix granularity and high CGNAT user-to-IP ratios across the Global South.'
+    },
+    {
+      label: 'Asia (4 providers)',
+      sublabel: null,
+      min: 53,
+      max: 61,
+      display: '53–61%',
+      focal: 'red',
+      isRange: true,
+      tooltipMetric: '53–61% failure rate (>100 km)',
+      tooltipDesc: 'Measured across four commercial providers (May 2026). Asian inaccuracies manifest mainly as large within-country distance errors rather than cross-border misassignments.'
+    },
+    {
+      label: 'Global Mobile Prefixes',
+      sublabel: '>100 km geographic span',
+      min: 70,
+      max: 70,
+      display: '70%',
+      focal: 'red',
+      isRange: false,
+      tooltipMetric: '~70% of mobile prefixes span >100 km',
+      tooltipDesc: 'Roughly 70% of mobile prefixes globally cover areas wider than 100 km, making city-level IP geolocation structurally unreliable on cellular networks.'
+    },
+    {
+      label: 'Europe (4 providers)',
+      sublabel: null,
+      min: 9,
+      max: 20,
+      display: '9–20%',
+      focal: 'bench',
+      isRange: true,
+      tooltipMetric: '9–20% failure rate (>100 km)',
+      tooltipDesc: 'Global North benchmark across the same four providers. Finer BGP prefix granularity keeps >100 km error rates well below the 25% mark.'
+    }
+  ];
+
+  const panel2Data = [
+    {
+      label: 'Mobile Networks (CGNAT)',
+      sublabel: null,
+      min: 179,
+      max: 207,
+      display: '179–207 km',
+      focal: 'red',
+      isRange: true,
+      tooltipMetric: '179–207 km median error',
+      tooltipDesc: 'Independent 2026 GPS ground-truth study. Mobile carriers assign public IP addresses at central gateways and share addresses across many subscribers via Carrier-Grade NAT (CGNAT).'
+    },
+    {
+      label: 'Fixed Broadband',
+      sublabel: null,
+      min: 3,
+      max: 16,
+      display: '3–16 km',
+      focal: 'bench',
+      isRange: true,
+      tooltipMetric: '3–16 km median error',
+      tooltipDesc: 'Independent 2026 GPS ground-truth benchmark. More than 10× more accurate than mobile CGNAT, though still only approximate at city granularity.'
+    }
+  ];
+
+  const panel3Data = [
+    {
+      label: 'Global False Declines (2027 est.)',
+      sublabel: null,
+      min: 265.0,
+      max: 265.0,
+      display: '$265B',
+      focal: 'blue',
+      isRange: false,
+      tooltipMetric: '$265B projected annual loss (2027)',
+      tooltipDesc: 'Projected global e-commerce revenue lost to false declines in 2027 — 6.1× projected direct merchant fraud ($43.6B). Analysts find 30–65% of all rejected online orders are legitimate.'
+    },
+    {
+      label: 'Global False Declines (2026 est.)',
+      sublabel: null,
+      min: 231.0,
+      max: 231.0,
+      display: '$231B',
+      focal: 'blue-muted',
+      isRange: false,
+      tooltipMetric: '$231B estimated annual loss (2026)',
+      tooltipDesc: 'Estimated global e-commerce losses from false positives in 2026. Surveys report 27% to 40% of shoppers never return to a merchant after a single false decline.'
+    },
+    {
+      label: 'Direct E-Commerce Fraud (2027 est.)',
+      sublabel: null,
+      min: 43.6,
+      max: 43.6,
+      display: '$43.6B',
+      focal: 'bench',
+      isRange: false,
+      tooltipMetric: '$43.6B projected merchant fraud (2027)',
+      tooltipDesc: 'Datos Insights estimate for direct global e-commerce merchant fraud in 2027 (up from ~$29B in 2024). Visible on statements, unlike silent false-decline churn.'
+    }
+  ];
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function el(tag, attrs, text) {
+    const node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (const k in attrs) {
+        node.setAttribute(k, attrs[k]);
+      }
+    }
+    if (text !== undefined && text !== null) {
+      node.textContent = text;
+    }
+    return node;
+  }
+
+  // Tooltip logic
+  const tooltip = document.getElementById('tooltip');
+  const ttHeader = document.getElementById('tt-header');
+  const ttMetric = document.getElementById('tt-metric');
+  const ttDesc = document.getElementById('tt-desc');
+
+  function showTooltip(e, item) {
+    ttHeader.textContent = item.sublabel ? item.label + ' (' + item.sublabel + ')' : item.label;
+    ttMetric.textContent = item.tooltipMetric;
+    if (item.focal === 'red') {
+      ttMetric.style.color = '#F28B82';
+    } else if (item.focal === 'blue' || item.focal === 'blue-muted') {
+      ttMetric.style.color = '#8AB4F8';
+    } else {
+      ttMetric.style.color = '#D2D6DA';
+    }
+    ttDesc.textContent = item.tooltipDesc;
+    tooltip.classList.add('visible');
+    moveTooltip(e);
+  }
+
+  function moveTooltip(e) {
+    const pad = 14;
+    const rect = tooltip.getBoundingClientRect();
+    let x = e.clientX + pad;
+    let y = e.clientY + pad;
+    if (x + rect.width > window.innerWidth - 8) {
+      x = e.clientX - rect.width - pad;
+    }
+    if (y + rect.height > window.innerHeight - 8) {
+      y = e.clientY - rect.height - pad;
+    }
+    if (x < 8) x = 8;
+    if (y < 8) y = 8;
+    tooltip.style.left = x + 'px';
+    tooltip.style.top = y + 'px';
+  }
+
+  function hideTooltip() {
+    tooltip.classList.remove('visible');
+  }
+
+  function renderPanel(containerId, config) {
+    const container = document.getElementById(containerId);
+    const width = Math.max(container.clientWidth || 760, 280);
+    const isNarrow = width < 520;
+
+    const data = config.data;
+    const domainMax = config.domainMax;
+    const ticks = config.ticks;
+    const formatTick = config.formatTick;
+
+    // Layout metrics
+    const leftPad = isNarrow ? 4 : 216;
+    const rightPad = isNarrow ? 76 : 92;
+    const topPad = config.refLine ? 22 : 6;
+    const bottomPad = 24;
+    const rowHeight = isNarrow ? 48 : 34;
+    const barHeight = isNarrow ? 16 : 18;
+    const plotWidth = Math.max(width - leftPad - rightPad, 120);
+    const chartHeight = topPad + data.length * rowHeight + bottomPad;
+
+    const scaleX = function(val) {
+      return leftPad + (val / domainMax) * plotWidth;
+    };
+
+    const svg = el('svg', {
+      viewBox: '0 0 ' + width + ' ' + chartHeight,
+      width: width,
+      height: chartHeight,
+      role: 'img',
+      'aria-label': config.ariaLabel
+    });
+
+    // Vertical gridlines & X-axis labels
+    const gridGroup = el('g', { class: 'grid-group' });
+    ticks.forEach(function(t) {
+      const x = scaleX(t);
+      const isZero = t === 0;
+      gridGroup.appendChild(el('line', {
+        x1: x,
+        y1: topPad - 2,
+        x2: x,
+        y2: topPad + data.length * rowHeight,
+        stroke: isZero ? 'var(--line)' : 'var(--gridline)',
+        'stroke-width': isZero ? 1.2 : 1
+      }));
+
+      gridGroup.appendChild(el('text', {
+        x: x,
+        y: topPad + data.length * rowHeight + 16,
+        'text-anchor': isZero ? 'start' : 'middle',
+        fill: 'var(--text-secondary)',
+        'font-size': isNarrow ? '10.5' : '11',
+        'font-weight': '400'
+      }, formatTick(t)));
+    });
+    svg.appendChild(gridGroup);
+
+    // Optional vertical reference line (e.g., 50% in Panel 1)
+    if (config.refLine) {
+      const rx = scaleX(config.refLine.value);
+      const refGroup = el('g', { class: 'ref-line-group' });
+      refGroup.appendChild(el('line', {
+        x1: rx,
+        y1: topPad - 4,
+        x2: rx,
+        y2: topPad + data.length * rowHeight,
+        stroke: 'var(--ref-line)',
+        'stroke-width': 1.2,
+        'stroke-dasharray': '4,3'
+      }));
+      refGroup.appendChild(el('text', {
+        x: rx,
+        y: topPad - 9,
+        'text-anchor': 'middle',
+        fill: 'var(--text-secondary)',
+        'font-size': '10.5',
+        'font-weight': '600'
+      }, config.refLine.label));
+      svg.appendChild(refGroup);
+    }
+
+    // Bars
+    data.forEach(function(d, i) {
+      const rowY = topPad + i * rowHeight;
+      const barY = isNarrow ? (rowY + 22) : (rowY + (rowHeight - barHeight) / 2);
+      const rowG = el('g', { class: 'bar-row' });
+
+      // Full-row hover target
+      const hitRect = el('rect', {
+        x: 0,
+        y: rowY,
+        width: width,
+        height: rowHeight,
+        rx: 4,
+        class: 'bar-row-hit'
+      });
+      hitRect.addEventListener('mouseenter', function(e) { showTooltip(e, d); });
+      hitRect.addEventListener('mousemove', moveTooltip);
+      hitRect.addEventListener('mouseleave', hideTooltip);
+      rowG.appendChild(hitRect);
+
+      // Category label
+      if (isNarrow) {
+        const fullLabel = d.sublabel ? d.label + ' (' + d.sublabel + ')' : d.label;
+        rowG.appendChild(el('text', {
+          x: leftPad,
+          y: rowY + 14,
+          'text-anchor': 'start',
+          fill: d.focal === 'bench' ? 'var(--text-secondary)' : 'var(--text-primary)',
+          'font-size': '12',
+          'font-weight': d.focal === 'bench' ? '500' : '600',
+          'pointer-events': 'none'
+        }, fullLabel));
+      } else {
+        if (d.sublabel) {
+          rowG.appendChild(el('text', {
+            x: leftPad - 12,
+            y: rowY + rowHeight / 2 - 2,
+            'text-anchor': 'end',
+            fill: 'var(--text-primary)',
+            'font-size': '12.5',
+            'font-weight': '600',
+            'pointer-events': 'none'
+          }, d.label));
+          rowG.appendChild(el('text', {
+            x: leftPad - 12,
+            y: rowY + rowHeight / 2 + 11,
+            'text-anchor': 'end',
+            fill: 'var(--text-secondary)',
+            'font-size': '10.5',
+            'font-weight': '400',
+            'pointer-events': 'none'
+          }, d.sublabel));
+        } else {
+          rowG.appendChild(el('text', {
+            x: leftPad - 12,
+            y: rowY + rowHeight / 2 + 4,
+            'text-anchor': 'end',
+            fill: d.focal === 'bench' ? 'var(--text-secondary)' : 'var(--text-primary)',
+            'font-size': '12.5',
+            'font-weight': d.focal === 'bench' ? '500' : '600',
+            'pointer-events': 'none'
+          }, d.label));
+        }
+      }
+
+      // Colors
+      let tintFill, mainFill, valColor;
+      if (d.focal === 'red') {
+        tintFill = 'var(--focal-red-tint)';
+        mainFill = 'var(--focal-red)';
+        valColor = 'var(--focal-red-text)';
+      } else if (d.focal === 'blue') {
+        tintFill = 'var(--focal-blue)';
+        mainFill = 'var(--focal-blue)';
+        valColor = 'var(--focal-blue-text)';
+      } else if (d.focal === 'blue-muted') {
+        tintFill = 'var(--focal-blue-muted)';
+        mainFill = 'var(--focal-blue-muted)';
+        valColor = 'var(--focal-blue-text)';
+      } else {
+        tintFill = 'var(--bench-tint)';
+        mainFill = d.isRange ? 'var(--bench-dark)' : 'var(--bench-solid)';
+        valColor = 'var(--bench-text)';
+      }
+
+      const x0 = scaleX(0);
+      const xMin = scaleX(d.min);
+      const xMax = scaleX(d.max);
+
+      if (d.isRange) {
+        // 0 to min lighter tint bar
+        if (xMin > x0) {
+          rowG.appendChild(el('rect', {
+            x: x0,
+            y: barY,
+            width: Math.max(xMin - x0, 1),
+            height: barHeight,
+            fill: tintFill,
+            'pointer-events': 'none'
+          }));
+        }
+        // min to max saturated interval bar
+        const spanW = Math.max(xMax - xMin, 2);
+        rowG.appendChild(el('rect', {
+          x: xMin,
+          y: barY,
+          width: spanW,
+          height: barHeight,
+          fill: mainFill,
+          'pointer-events': 'none'
+        }));
+        // Crisp min & max vertical tick caps
+        const capExtend = 2.5;
+        rowG.appendChild(el('line', {
+          x1: xMin,
+          y1: barY - capExtend,
+          x2: xMin,
+          y2: barY + barHeight + capExtend,
+          stroke: mainFill,
+          'stroke-width': 1.8,
+          'pointer-events': 'none'
+        }));
+        rowG.appendChild(el('line', {
+          x1: xMax,
+          y1: barY - capExtend,
+          x2: xMax,
+          y2: barY + barHeight + capExtend,
+          stroke: mainFill,
+          'stroke-width': 1.8,
+          'pointer-events': 'none'
+        }));
+      } else {
+        // Single-value solid bar
+        rowG.appendChild(el('rect', {
+          x: x0,
+          y: barY,
+          width: Math.max(xMax - x0, 2),
+          height: barHeight,
+          rx: 2,
+          fill: mainFill,
+          'pointer-events': 'none'
+        }));
+      }
+
+      // Direct data value label to the right of bar
+      rowG.appendChild(el('text', {
+        x: xMax + 9,
+        y: barY + barHeight / 2 + 4.5,
+        'text-anchor': 'start',
+        fill: valColor,
+        'font-size': isNarrow ? '12' : '12.5',
+        'font-weight': '700',
+        'pointer-events': 'none'
+      }, d.display));
+
+      svg.appendChild(rowG);
+    });
+
+    // Optional callout badge (Panel 2 & Panel 3)
+    if (config.callout) {
+      const c = config.callout;
+      const targetRowY = topPad + c.rowIndex * rowHeight;
+      const targetBarY = isNarrow ? (targetRowY + 22) : (targetRowY + (rowHeight - barHeight) / 2);
+      const badgeCenterY = targetBarY + barHeight / 2;
+
+      const xStart = scaleX(c.fromVal);
+      const xEnd = scaleX(c.toVal);
+      const availableSpace = xEnd - xStart;
+
+      // Only draw connecting bracket + badge if there's comfortable room
+      const badgeText = c.text;
+      const badgeW = c.width;
+      const badgeH = 22;
+
+      // Place badge neatly inside the open span to the right of the short benchmark bar's value label
+      const minBadgeX = scaleX(data[c.rowIndex].max) + (isNarrow ? 66 : 74);
+      const badgeX = Math.max(minBadgeX, Math.min(xEnd - badgeW, (xStart + xEnd) / 2 - badgeW / 2));
+
+      if (badgeX + badgeW <= width - 4) {
+        const badgeG = el('g', { class: 'callout-group', 'pointer-events': 'none' });
+
+        // Subtle dashed comparison line from badge right edge to the focal bar's end X
+        if (xEnd > badgeX + badgeW + 6) {
+          badgeG.appendChild(el('line', {
+            x1: badgeX + badgeW + 4,
+            y1: badgeCenterY,
+            x2: xEnd,
+            y2: badgeCenterY,
+            stroke: c.strokeColor,
+            'stroke-width': 1.2,
+            'stroke-dasharray': '3,2'
+          }));
+          // Vertical tick pointing up to focal bar
+          const focalRowY = topPad + c.compareRowIndex * rowHeight;
+          const focalBarBottom = (isNarrow ? (focalRowY + 22) : (focalRowY + (rowHeight - barHeight) / 2)) + barHeight;
+          badgeG.appendChild(el('line', {
+            x1: xEnd,
+            y1: badgeCenterY,
+            x2: xEnd,
+            y2: focalBarBottom + 3,
+            stroke: c.strokeColor,
+            'stroke-width': 1.2,
+            'stroke-dasharray': '3,2'
+          }));
+        }
+
+        badgeG.appendChild(el('rect', {
+          x: badgeX,
+          y: badgeCenterY - badgeH / 2,
+          width: badgeW,
+          height: badgeH,
+          rx: 11,
+          fill: c.bgColor,
+          stroke: c.borderColor,
+          'stroke-width': 1
+        }));
+
+        badgeG.appendChild(el('text', {
+          x: badgeX + badgeW / 2,
+          y: badgeCenterY + 4,
+          'text-anchor': 'middle',
+          fill: c.textColor,
+          'font-size': '11',
+          'font-weight': '700'
+        }, badgeText));
+
+        svg.appendChild(badgeG);
+      }
+    }
+
+    container.innerHTML = '';
+    container.appendChild(svg);
+  }
+
+  function renderAll() {
+    renderPanel('chart-panel-1', {
+      data: panel1Data,
+      domainMax: 80,
+      ticks: [0, 20, 40, 60, 80],
+      formatTick: function(v) { return v + '%'; },
+      refLine: { value: 50, label: '50% failure rate' },
+      ariaLabel: 'Horizontal range bar chart of IP geolocation failure rates exceeding 100 km across regions and mobile prefixes'
+    });
+
+    renderPanel('chart-panel-2', {
+      data: panel2Data,
+      domainMax: 230,
+      ticks: [0, 50, 100, 150, 200],
+      formatTick: function(v) { return v + ' km'; },
+      callout: {
+        rowIndex: 1,
+        compareRowIndex: 0,
+        fromVal: 16,
+        toVal: 193,
+        text: '>10× degradation',
+        width: 114,
+        bgColor: 'var(--focal-red-badge-bg)',
+        borderColor: 'var(--focal-red-badge-border)',
+        textColor: 'var(--focal-red-text)',
+        strokeColor: 'var(--focal-red-badge-border)'
+      },
+      ariaLabel: 'Horizontal range bar chart comparing mobile CGNAT median error of 179 to 207 km against fixed broadband median error of 3 to 16 km'
+    });
+
+    renderPanel('chart-panel-3', {
+      data: panel3Data,
+      domainMax: 300,
+      ticks: [0, 50, 100, 150, 200, 250, 300],
+      formatTick: function(v) { return '$' + v + 'B'; },
+      callout: {
+        rowIndex: 2,
+        compareRowIndex: 0,
+        fromVal: 43.6,
+        toVal: 265,
+        text: '6.1× direct fraud',
+        width: 112,
+        bgColor: 'var(--focal-blue-badge-bg)',
+        borderColor: 'var(--focal-blue-badge-border)',
+        textColor: 'var(--focal-blue-text)',
+        strokeColor: 'var(--focal-blue-badge-border)'
+      },
+      ariaLabel: 'Horizontal bar chart comparing global e-commerce false decline losses of 265 billion dollars in 2027 and 231 billion dollars in 2026 against 43.6 billion dollars in direct e-commerce fraud'
+    });
+  }
+
+  // Immediate render for headless screenshots and initial paint
+  renderAll();
+
+  // Responsive re-render on resize
+  if (typeof ResizeObserver !== 'undefined') {
+    let lastWidth = document.querySelector('.card').clientWidth;
+    const ro = new ResizeObserver(function(entries) {
+      const newWidth = Math.round(entries[0].contentRect.width);
+      if (newWidth !== lastWidth && newWidth > 0) {
+        lastWidth = newWidth;
+        renderAll();
+      }
+    });
+    ro.observe(document.querySelector('.card'));
+  } else {
+    window.addEventListener('resize', renderAll);
+  }
+})();
+</script>
+
+<div class="ksc-foot">Source graphic retained from the paper and augmented (KSCCN frame, numbering, standalone styling). Paper: Mamun, S.M. (2026) <i>The Topology of Emergent Cybersecurity Domains</i>. KSCCN. Interactive figures and data: <a href="https://github.com/drmuntasir/ksccn-cyber-domain-topology">github.com/drmuntasir/ksccn-cyber-domain-topology</a> · CC BY 4.0</div></body></html>

@@ -1,0 +1,16 @@
+stratum,name,indicator
+1,"Subsea, terrestrial and multi-orbit physical substrate",>99% of intercontinental traffic on ~500-600 subsea systems (>1.5M km)
+1,,44 reported cable damages 2024-2025 (25% anchor dragging)
+1,,~62 vessels (<20 repair-dedicated); ~40-day median repair
+1,,"IRIS2: 348 satellites (330 LEO + 18 MEO), FOC 2032"
+2,Multi-stratum PNT and quantum timing fabric,"~1,500 spoofed flights/day (Sep 2024)"
+2,,"~123,000 flights across 365 airlines affected, Jan-Apr 2025"
+2,,"10 ms NTP jitter ~ 3,000 km causal horizon; WR 0.52 ns ~ 0.155 m"
+3,Silicon root of trust and hardware enclaves,SGX NV counters 80-250 ms per increment; wear-out at 1.05M writes
+3,,"ROTE 1-2 ms; Narrator 3-8 ms at 6,000 updates/s"
+4,Logical routing and post-perimeter Zero Trust planes,RPKI ROA 70.14%; ROV 26.92%; ASPA 4.60%
+4,,IP geolocation fails >50% at 100 km across Asia and Africa
+5,Autonomous agentic meshes and delegation graphs,OWASP Agentic Top 10 ASI01-ASI10
+5,,"CVE-2025-6514 CVSS 9.6, >437,000 downloads"
+6,Sovereign legal and constitutional governance envelope,28 competing definitions of cyberspace
+6,,Chatrie (29 Jun 2026); SpaceNet (20 Sep 2022); Malabo in force 8 Jun 2023

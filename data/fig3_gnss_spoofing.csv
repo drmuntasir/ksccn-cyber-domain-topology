@@ -1,0 +1,8 @@
+indicator,period,value,unit,source
+Average spoofed flights per day,early 2024,300,flights/day,OPSGROUP
+Average spoofed flights per day,September 2024,1500,flights/day,OPSGROUP
+Spoofing surge,2024,500,%,OPSGROUP
+Increase in spoofing incidents vs 2023,2025,193,%,IATA
+"Affected flights, Baltic-Eastern European corridor",Jan-Apr 2025,123000,flights,aviation trade report citing a regulatory filing
+Airlines affected,Jan-Apr 2025,365,airlines,same
+Regional flights disrupted,April 2025,27.4,%,same
